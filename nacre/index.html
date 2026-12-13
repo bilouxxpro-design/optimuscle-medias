@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nacre Studio · Démo assistant pour commerces</title><meta name="description" content="Démonstration d’un assistant de questions-réponses pour commerces, par Nacre Studio.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--c:#a3341f;--bg:light-dark(#fff,#121418);--ink:light-dark(#1b1f24,#eef0f3);--soft:light-dark(#f4f1ec,#1d2026);--mut:light-dark(#545b64,#aab1ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 16px}
+.demo{background:#111;color:#fff;font-size:14px;padding:9px 16px;text-align:center}.demo b{color:#ffd36b}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0}
+.pick span{font-weight:600;margin-right:4px}
+.pick button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--c);color:#fff}
+.pick button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.hero{background:var(--c);color:#fff;transition:background .3s}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;padding-top:48px;padding-bottom:48px;align-items:center}
+.shop{font-size:15px;font-weight:600;opacity:.9;margin-bottom:10px}
+h1{font-size:clamp(32px,5vw,50px)}
+.hero p{font-size:18px;max-width:34em;margin:0 0 22px;opacity:.95}
+.try{background:rgba(0,0,0,.18);border-radius:14px;padding:14px 18px}
+.try b{display:block;margin-bottom:6px}.try ul{margin:0;padding-left:18px}
+#bot{height:540px}
+section.b{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,38px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.grid div{background:var(--soft);border-radius:16px;padding:22px}
+.grid b{display:block;font-size:19px;margin-bottom:6px;color:var(--c)}
+.how{background:#111;color:#fff}.how .grid div{background:#1f2227}.how .grid b{color:#ffd36b}
+.cta{background:var(--c);color:#fff;transition:background .3s}
+.cta p{font-size:18px;margin:0 0 6px;max-width:40em}.cta a{color:#fff;font-weight:600}
+footer{padding:22px 0;font-size:13.5px;color:var(--mut)}
+.side{position:relative}
+.mas{display:flex;align-items:flex-end;gap:12px;margin-bottom:12px}
+.mas svg{width:120px;height:120px;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.bub{background:#fff;color:#1b1f24;border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:300px}
+#body{transform-origin:50% 90%;animation:bob 3s ease-in-out infinite}
+#eyes{transform-origin:50% 44%;animation:blink 4.5s infinite}
+#mouth{transform-origin:50px 64px;transition:transform .1s}
+.talk #mouth{animation:talk .22s ease-in-out infinite alternate}
+#pen{opacity:0;transform-origin:78px 78px}
+.write #pen{opacity:1;animation:scrib .25s ease-in-out infinite alternate}
+.write #eyes{transform:translateY(2px)}
+.listen #ear{opacity:1}#ear{opacity:0;transition:opacity .2s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.5)}}
+@keyframes scrib{from{transform:rotate(-12deg) translateX(-3px)}to{transform:rotate(8deg) translateX(3px)}}
+.voice{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.voice button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:#fff;color:#1b1f24;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.voice button[aria-pressed=true]{background:#ffd36b}
+.voice button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.voice button.rec{background:#e8452c;color:#fff}
+.voice svg{width:18px;height:18px}
+.vnote{font-size:13px;opacity:.9;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){#body,#eyes,.talk #mouth,.write #pen{animation:none}}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}#bot{height:560px}}
+@media(prefers-reduced-motion:reduce){.hero,.cta{transition:none}}
+</style></head><body>
+<div class="demo"><b>Exemple fictif</b> · Les commerces de cette page n'existent pas. Prix, horaires, adresses et numéros sont inventés pour la démonstration.</div>
+<div class="w"><div class="pick" role="group" aria-label="Choisir un commerce d'exemple"><span>Voir l'exemple :</span><button type="button" data-k="restaurant" aria-pressed="false">Restaurant</button><button type="button" data-k="coiffure" aria-pressed="false">Salon de coiffure</button><button type="button" data-k="institut" aria-pressed="false">Institut de beauté</button></div></div>
+<header class="hero"><div class="w"><div>
+<div class="shop" id="shop"></div><h1 id="h1"></h1><p id="p"></p>
+<div class="try"><b>Essayez d'écrire, même avec des fautes :</b><ul id="try"></ul></div>
+</div><div class="side"><div class="mas" aria-live="polite"><svg viewBox="0 0 100 100" id="mascot" role="img" aria-label="Perle, la mascotte de l'assistant">
+<defs><radialGradient id="pg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f3e9f7"/><stop offset=".75" stop-color="#d9ecf2"/><stop offset="1" stop-color="#c9c3e6"/></radialGradient></defs>
+<g id="body"><ellipse cx="50" cy="55" rx="36" ry="34" fill="url(#pg)" stroke="#fff" stroke-width="2"/>
+<ellipse cx="38" cy="38" rx="9" ry="5" fill="#fff" opacity=".8" transform="rotate(-25 38 38)"/>
+<circle cx="30" cy="62" r="5" fill="#f7a8b8" opacity=".6"/><circle cx="70" cy="62" r="5" fill="#f7a8b8" opacity=".6"/>
+<g id="eyes" fill="#1b1f24"><ellipse cx="38" cy="50" rx="4" ry="5.5"/><ellipse cx="62" cy="50" rx="4" ry="5.5"/><circle cx="39.5" cy="48" r="1.4" fill="#fff"/><circle cx="63.5" cy="48" r="1.4" fill="#fff"/></g>
+<ellipse id="mouth" cx="50" cy="64" rx="6" ry="3" fill="#7a2a3a"/>
+<g id="pen"><rect x="70" y="70" width="5" height="20" rx="2" fill="#ffd36b" transform="rotate(35 72 80)"/><circle cx="68" cy="82" r="5" fill="url(#pg)" stroke="#fff"/></g>
+<g id="ear"><path d="M84 42 q8 8 0 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M90 38 q12 12 0 24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></svg>
+<div class="bub" id="bub">Bonjour ! Écrivez-moi ou parlez-moi.</div></div>
+<div id="bot"></div>
+<div class="voice"><button type="button" id="mic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Parler</span></button>
+<button type="button" id="snd" aria-pressed="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a5 5 0 0 1 0 8"/></svg><span>Voix activée</span></button></div>
+<p class="vnote" id="vnote"></p></div></div></header>
+<section class="b"><div class="w"><h2>Ce que ça change pour un commerce</h2><div class="grid">
+<div><b>Moins d'appels pendant le service</b>Horaires, prix, réservation, allergènes : les questions répétitives trouvent leur réponse sur le site, à toute heure.</div>
+<div><b>Des réponses justes</b>L'assistant n'invente rien : il choisit parmi des réponses rédigées et validées avec le commerçant.</div>
+<div><b>Le client garde la main</b>Il sait qu'il parle à un assistant automatique, et le numéro du commerce est toujours proposé.</div>
+<div><b>Aucun abonnement technique</b>Pas de serveur, pas d'API, pas de coût à la conversation : deux fichiers ajoutés au site.</div>
+</div></div></section>
+<section class="b how"><div class="w"><h2>Comment ça marche</h2><div class="grid">
+<div><b>1. On liste vos questions</b>Un échange de 30 minutes, à distance, sur ce que vos clients demandent le plus.</div>
+<div><b>2. On rédige les réponses</b>Vous relisez et validez chaque réponse avant la mise en ligne.</div>
+<div><b>3. On l'ajoute à votre site</b>L'assistant s'affiche en bas de vos pages, aux couleurs du commerce.</div>
+<div><b>4. On le tient à jour</b>Nouveaux horaires, nouvelle carte : la mise à jour se fait en quelques minutes.</div>
+</div></div></section>
+<section class="b cta"><div class="w"><h2>Le même assistant pour votre commerce ?</h2>
+<p>Démonstration réalisée par Nacre Studio. Contact : Bilal Lamchi, <a href="tel:+33745418499">07 45 41 84 99</a>.</p></div></section>
+<div class="w"><footer>Exemple fictif · assistant sans IA générative · aucun cookie, aucune conversation enregistrée par le site. La dictée vocale, si vous l'utilisez, passe par le service de reconnaissance de votre navigateur.</footer></div>
+<script>
+/*!
+ * Assistant FAQ — widget de chatbot autonome
+ * - Aucune API, aucun serveur, aucun cookie, aucun stockage : tout tourne dans le navigateur du visiteur.
+ * - Compréhension : normalisation du français, synonymes, racinisation légère, tolérance aux fautes,
+ *   classement de type TF-IDF sur une base de questions/réponses (kb.json).
+ * - Parcours guidés (arbres de décision), renvoi vers un humain, avertissement de transparence.
+ * Usage : <script src="chatbot.js" data-kb="kb.json" defer><\/script>
+ *     ou  AssistantFAQ.init({ kb: {...} | kbUrl: "kb.json", mode: "floating" | "inline", target: "#id" })
+ */
+(function () {
+  'use strict';
+
+  // ---------- Traitement du texte ----------
+  var STOP = new Set(('fait faites faire fais avoir cherche cherch veut voulez pourriez pouvez possible a ai as au aux avec avez avons c ca ce ceci cela ces cet cette chez comment d dans de des donc du elle elles en est et etre eux il ils j je l la le les leur leurs lui m ma mais me mes moi mon n ne nos notre nous on ont ou par pas peut peux pour puis qu que quel quelle quelles quels qui quoi s sa se ses si son sont suis sur t ta te tes toi ton tu un une vos votre vous y svp stp alors aussi tres faut il-y-a voudrais veux souhaite savoir aimerais dire est-ce').split(' '));
+  var GREET = new Set('bonjour bonsoir salut hello coucou merci'.split(' '));
+  var SUF = ['issements', 'issement', 'iptions', 'iption', 'ations', 'ation', 'ateurs', 'ateur', 'atrices', 'atrice', 'ements', 'ement', 'ments', 'ment', 'ances', 'ance', 'ences', 'ence', 'ables', 'able', 'ibles', 'ible', 'iques', 'ique', 'euses', 'euse', 'eurs', 'eur', 'ions', 'ion', 'ites', 'ite', 'ees', 'ee', 'ire', 'ir', 'er', 'ez', 'es', 'e'];
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/['’`]/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function stem(w) {
+    if (w.length > 4) w = w.replace(/[sx]$/, '');
+    for (var i = 0; i < SUF.length; i++) {
+      var s = SUF[i];
+      if (w.length - s.length >= 4 && w.slice(-s.length) === s) return w.slice(0, -s.length);
+    }
+    return w;
+  }
+  function lev1(a, b) { // distance d'édition <= 1 ?
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++d > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  }
+  function tokenSim(q, d) { // q, d : {s: racine, r: mot normalisé}
+    if (q.s === d.s) return 1;
+    var m = Math.min(q.s.length, d.s.length);
+    if (m >= 5 && (q.s.indexOf(d.s) === 0 || d.s.indexOf(q.s) === 0)) return 0.8;
+    if (Math.min(q.r.length, d.r.length) >= 4 && lev1(q.r, d.r)) return 0.75;
+    if (m >= 5 && lev1(q.s, d.s)) return 0.7;
+    return 0;
+  }
+
+  // ---------- Moteur de correspondance ----------
+  function Engine(kb) {
+    this.kb = kb;
+    var syn = kb.synonyms || {};
+    // synonymes : "canonique": ["variante", ...] -> remplacement de phrases normalisées
+    this.syn = [];
+    for (var k in syn) {
+      var canon = norm(k);
+      (syn[k] || []).forEach(function (v) { this.syn.push([norm(v), canon]); }, this);
+    }
+    this.syn.sort(function (a, b) { return b[0].length - a[0].length; });
+    var self = this, df = {};
+    this.docs = (kb.intents || []).map(function (it) {
+      var variants = (it.q || []).concat(it.keywords ? [it.keywords.join(' ')] : []).map(function (v) { return self.tok(v); });
+      var all = new Set();
+      variants.forEach(function (v) { v.forEach(function (t) { all.add(t.s); }); });
+      all.forEach(function (t) { df[t] = (df[t] || 0) + 1; });
+      return { it: it, variants: variants };
+    });
+    var N = this.docs.length || 1;
+    this.idf = {};
+    for (var t in df) this.idf[t] = Math.log(1 + N / df[t]);
+    this.unk = Math.log(1 + N);
+    this.byId = {};
+    (kb.intents || []).forEach(function (it) { self.byId[it.id] = it; });
+  }
+  Engine.prototype.tok = function (text) {
+    var s = ' ' + norm(text) + ' ';
+    this.syn.forEach(function (p) { if (p[0]) s = s.split(' ' + p[0] + ' ').join(' ' + p[1] + ' '); });
+    var t = s.trim().split(' ').filter(function (w) { return w && !STOP.has(w); });
+    var core = t.filter(function (w) { return !GREET.has(w); });
+    return (core.length ? core : t).map(function (w) { return { s: stem(w), r: w }; });
+  };
+  Engine.prototype.match = function (text) {
+    var q = this.tok(text), self = this;
+    if (!q.length) return [];
+    var res = this.docs.map(function (d) {
+      var best = 0;
+      d.variants.forEach(function (v) {
+        if (!v.length) return;
+        var qw = 0, qs = 0, used = new Set();
+        q.forEach(function (qt) {
+          var w = self.idf[qt.s] || self.unk, b = 0, bt = null;
+          v.forEach(function (dt) { var s = tokenSim(qt, dt); if (s > b) { b = s; bt = dt.s; } });
+          qw += w; qs += w * b; if (bt) used.add(bt);
+        });
+        var vw = 0, vs = 0;
+        v.forEach(function (dt) { var w = self.idf[dt.s] || 1; vw += w; if (used.has(dt.s)) vs += w; });
+        var score = 0.8 * (qs / qw) + 0.2 * (vs / vw);
+        if (score > best) best = score;
+      });
+      return { it: d.it, score: best };
+    });
+    return res.filter(function (r) { return r.score > 0.12; }).sort(function (a, b) { return b.score - a.score; });
+  };
+
+  // ---------- Rendu sûr du texte des réponses ----------
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rich(text) {
+    var lines = esc(text).split('\n'), out = [], list = false;
+    lines.forEach(function (l) {
+      l = l.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:)[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      if (/^- /.test(l)) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + l.slice(2) + '</li>'); }
+      else { if (list) { out.push('</ul>'); list = false; } out.push(l ? '<p>' + l + '</p>' : ''); }
+    });
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+
+  var CSS = ':host{all:initial;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1b1f24}' +
+    '*{box-sizing:border-box}button{font:inherit;cursor:pointer}' +
+    '.launch{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;background:var(--c);color:#fff;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.22)}' +
+    '.launch svg{width:22px;height:22px}' +
+    '.panel{display:flex;flex-direction:column;background:#fff;overflow:hidden}' +
+    '.floating .panel{position:fixed;right:20px;bottom:20px;z-index:2147483001;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100vh - 40px));border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28)}' +
+    '.inline{height:100%}.inline .panel{height:100%;min-height:480px;border-radius:16px;border:1px solid #d9dde3}' +
+    '.floating.closed .panel,.floating.open .launch{display:none}.inline .launch{display:none}' +
+    'header{background:var(--c);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}' +
+    '.av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:700;flex:none}' +
+    '.ti{flex:1;min-width:0}.ti b{display:block;font-size:16px}.ti span{font-size:12.5px;opacity:.9}' +
+    'header button{background:transparent;border:0;color:#fff;width:40px;height:40px;border-radius:10px;font-size:20px;line-height:1}header button:hover{background:rgba(255,255,255,.15)}' +
+    '.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f5f6f8}' +
+    '.m{max-width:86%;padding:10px 13px;border-radius:14px;overflow-wrap:anywhere}.m p{margin:0 0 6px}.m p:last-child{margin:0}.m ul{margin:4px 0;padding-left:18px}' +
+    '.bot{background:#fff;border:1px solid #e3e6ea;align-self:flex-start;border-bottom-left-radius:4px}' +
+    '.me{background:var(--c);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}' +
+    '.bot a{color:var(--c);font-weight:600}' +
+    '.note{font-size:12.5px;color:#5b6470;background:#fff8e6;border:1px solid #f1dfae;border-radius:10px;padding:8px 10px}' +
+    '.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%}' +
+    '.chips button,.chips a{display:inline-flex;align-items:center;text-decoration:none;font-size:14.5px;border:1.5px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:8px 13px;min-height:40px;text-align:left}' +
+    '.chips button:hover,.chips button:focus-visible,.chips a:hover,.chips a:focus-visible{background:var(--c);color:#fff;outline:none}' +
+    '.typing{align-self:flex-start;color:#7a828c;font-size:13px}' +
+    'form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e6ea;background:#fff}' +
+    'input{flex:1;font:inherit;font-size:16px;border:1.5px solid #cfd4da;border-radius:12px;padding:10px 12px;outline:none;min-width:0}input:focus{border-color:var(--c)}' +
+    'form button{border:0;background:var(--c);color:#fff;border-radius:12px;padding:0 16px;min-width:48px;font-weight:600}' +
+    '.foot{font-size:11.5px;color:#6b737d;text-align:center;padding:0 10px 8px;background:#fff}.foot a{color:inherit}' +
+    ':focus-visible{outline:3px solid #ffbf47;outline-offset:2px}' +
+    '@media (prefers-reduced-motion:no-preference){.m,.chips{animation:in .18s ease-out}}@keyframes in{from{opacity:0;transform:translateY(4px)}}';
+
+  function Bot(cfg) {
+    this.cfg = cfg; this.kb = cfg.kb; this.e = new Engine(cfg.kb);
+    this.ui = this.kb.ui || {};
+    this.build();
+  }
+  Bot.prototype.build = function () {
+    var cfg = this.cfg, ui = this.ui, self = this;
+    var host = document.createElement('div');
+    host.className = 'assistant-faq-host';
+    if (cfg.mode === 'inline') {
+      var t = typeof cfg.target === 'string' ? document.querySelector(cfg.target) : cfg.target;
+      (t || document.body).appendChild(host); host.style.cssText = 'display:block;height:100%';
+    } else document.body.appendChild(host);
+    var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
+    var name = ui.name || 'Assistant';
+    var wrap = document.createElement('div');
+    wrap.className = (cfg.mode === 'inline' ? 'inline' : 'floating') + ' ' + (cfg.mode === 'inline' || cfg.open ? 'open' : 'closed');
+    wrap.style.setProperty('--c', ui.color || '#1f5eff');
+    wrap.innerHTML = '<style>' + CSS + '</style>' +
+      '<button class="launch" aria-label="Ouvrir ' + esc(name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>' + esc(ui.launcher || 'Une question ?') + '</button>' +
+      '<section class="panel" role="dialog" aria-label="' + esc(name) + '">' +
+      '<header><div class="av" aria-hidden="true">' + esc(ui.initials || name.slice(0, 2)) + '</div><div class="ti"><b>' + esc(name) + '</b><span>' + esc(ui.subtitle || 'Assistant automatique, réponses préparées par notre équipe') + '</span></div>' +
+      '<button class="rs" aria-label="Recommencer" title="Recommencer">↺</button>' + (cfg.mode === 'inline' ? '' : '<button class="x" aria-label="Fermer" title="Fermer">×</button>') + '</header>' +
+      '<div class="log" role="log" aria-live="polite"></div>' +
+      '<form><label style="position:absolute;left:-9999px" for="q">Votre question</label><input id="q" autocomplete="off" maxlength="300" placeholder="' + esc(ui.placeholder || 'Écrivez votre question…') + '"><button aria-label="Envoyer">➤</button></form>' +
+      '<div class="foot">' + rich(ui.footer || 'Assistant automatique : aucune conversation n\'est enregistrée.').replace(/<\/?p>/g, '') + '</div></section>';
+    root.appendChild(wrap);
+    this.w = wrap; this.log = wrap.querySelector('.log'); this.inp = wrap.querySelector('input');
+    wrap.querySelector('.launch').addEventListener('click', function () { self.open(); });
+    var x = wrap.querySelector('.x'); if (x) x.addEventListener('click', function () { self.close(); });
+    wrap.querySelector('.rs').addEventListener('click', function () { self.reset(); });
+    wrap.querySelector('form').addEventListener('submit', function (ev) {
+      ev.preventDefault(); var v = self.inp.value.trim(); if (!v) return; self.inp.value = ''; self.ask(v);
+    });
+    wrap.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && cfg.mode !== 'inline') self.close(); });
+    this.reset();
+  };
+  Bot.prototype.open = function () { this.w.classList.remove('closed'); this.w.classList.add('open'); this.inp.focus(); };
+  Bot.prototype.close = function () { this.w.classList.remove('open'); this.w.classList.add('closed'); };
+  Bot.prototype.reset = function () {
+    this.log.innerHTML = '';
+    var ui = this.ui;
+    this.say(ui.welcome || 'Bonjour ! Posez votre question ou choisissez un thème.');
+    this.note(ui.notice || 'Vous échangez avec un assistant automatique, pas avec une personne. Merci de ne pas indiquer de données sensibles (santé, coordonnées bancaires).');
+    this.chips(ui.start || []);
+  };
+  Bot.prototype.add = function (cls, html) {
+    var d = document.createElement('div'); d.className = cls; d.innerHTML = html; this.log.appendChild(d);
+    this.log.scrollTop = this.log.scrollHeight; return d;
+  };
+  Bot.prototype.say = function (t) { if (this.cfg.onSay) try { this.cfg.onSay(t); } catch (e) { } return this.add('m bot', rich(t)); };
+  Bot.prototype.note = function (t) { return this.add('note', rich(t)); };
+  // chips : [{label, intent}|{label, flow}|{label, url}|"intentId"]
+  Bot.prototype.chips = function (list) {
+    var self = this;
+    list = (list || []).map(function (c) {
+      if (typeof c === 'string') { var it = self.e.byId[c]; return it ? { label: it.label || it.q[0], intent: c } : null; }
+      return c;
+    }).filter(Boolean);
+    if (!list.length) return;
+    var box = document.createElement('div'); box.className = 'chips';
+    list.forEach(function (c) {
+      var b;
+      if (c.url) { b = document.createElement('a'); b.href = c.url; b.target = '_blank'; b.rel = 'noopener'; b.textContent = c.label + ' ↗'; }
+      else {
+        b = document.createElement('button'); b.type = 'button'; b.textContent = c.label;
+        b.addEventListener('click', function () { box.remove(); self.add('m me', esc(c.label)); self.go(c); });
+      }
+      box.appendChild(b);
+    });
+    this.log.appendChild(box); this.log.scrollTop = this.log.scrollHeight;
+  };
+  Bot.prototype.go = function (c) {
+    var self = this;
+    this.think(function () {
+      if (c.flow) return self.flow(c.flow);
+      if (c.intent) return self.answer(self.e.byId[c.intent]);
+    });
+  };
+  Bot.prototype.think = function (fn) {
+    var t = this.add('typing', '…'), self = this; if (this.cfg.onThink) try { this.cfg.onThink(); } catch (e) { }
+    setTimeout(function () { t.remove(); fn(); self.log.scrollTop = self.log.scrollHeight; }, 380);
+  };
+  Bot.prototype.flow = function (id) {
+    var f = (this.kb.flows || {})[id]; if (!f) return;
+    this.say(f.text);
+    this.chips(f.options || []);
+  };
+  Bot.prototype.answer = function (it) {
+    if (!it) return;
+    this.say(it.a);
+    var ch = (it.chips || []).slice();
+    if (it.flow) ch.unshift({ label: 'Continuer', flow: it.flow });
+    this.chips(ch);
+  };
+  Bot.prototype.ask = function (text) {
+    var self = this, ui = this.ui;
+    this.add('m me', esc(text));
+    var r = this.e.match(text), top = r[0], hi = ui.threshold || 0.55;
+    this.think(function () {
+      if (top && top.score >= hi) {
+        var close = r.filter(function (x) { return x.score >= hi && top.score - x.score < 0.06 && x !== top; });
+        if (close.length) {
+          self.say(ui.ambig || 'Votre question peut concerner plusieurs sujets. Lequel vous intéresse ?');
+          return self.chips([top].concat(close).slice(0, 3).map(function (x) { return { label: x.it.label || x.it.q[0], intent: x.it.id }; }));
+        }
+        return self.answer(top.it);
+      }
+      if (typeof self.cfg.onUnanswered === 'function') { try { self.cfg.onUnanswered(text); } catch (e) { } }
+      var sug = r.filter(function (x) { return x.score >= 0.25; }).slice(0, 3);
+      if (sug.length) {
+        self.say(ui.maybe || 'Je ne suis pas certain d\'avoir compris. Vouliez-vous parler de l\'un de ces sujets ?');
+        return self.chips(sug.map(function (x) { return { label: x.it.label || x.it.q[0], intent: x.it.id }; }).concat(ui.human ? [{ label: 'Parler à une personne', intent: ui.human }] : []));
+      }
+      self.say(ui.fallback || 'Je n\'ai pas de réponse fiable à cette question. Notre équipe peut vous répondre directement.');
+      self.chips((ui.human ? [{ label: 'Contacter l\'équipe', intent: ui.human }] : []).concat(ui.start || []));
+    });
+  };
+
+  function init(cfg) {
+    cfg = cfg || {};
+    var go = function () {
+      if (cfg.kb) return new Bot(cfg);
+      return fetch(cfg.kbUrl, { credentials: 'omit' }).then(function (r) { return r.json(); })
+        .then(function (kb) { cfg.kb = kb; return new Bot(cfg); });
+    };
+    if (document.readyState === 'loading') return new Promise(function (ok) { document.addEventListener('DOMContentLoaded', function () { ok(go()); }); });
+    return Promise.resolve(go());
+  }
+
+  var api = { init: init, Engine: Engine, norm: norm, stem: stem };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') {
+    window.AssistantFAQ = api;
+    var me = document.currentScript;
+    if (me && me.dataset && me.dataset.kb) {
+      init({ kbUrl: me.dataset.kb, mode: me.dataset.mode || 'floating', target: me.dataset.target, open: me.dataset.open === 'true' });
+    }
+  }
+})();
+
+</script>
+
+<script>
+{
+const D={"restaurant": {"meta": {"client": "Le Petit Tilleul (restaurant fictif de démonstration)"}, "ui": {"name": "Le Petit Tilleul", "initials": "PT", "color": "#a3341f", "subtitle": "Assistant automatique · exemple fictif", "welcome": "Bonjour, je suis l'assistant du **Petit Tilleul**. Horaires, menu, réservation, allergènes, terrasse : posez votre question.", "notice": "Vous échangez avec un **assistant automatique**, pas avec une personne. Aucune conversation n'est enregistrée. N'indiquez pas de données personnelles ici.", "footer": "Assistant automatique sans IA générative · aucune donnée conservée · exemple fictif", "human": "contact", "threshold": 0.55, "start": [{"label": "Horaires", "intent": "horaires"}, {"label": "Réserver une table", "intent": "reserver"}, {"label": "Voir le menu", "intent": "menu"}, {"label": "Allergies et régimes", "flow": "regimes"}]}, "synonyms": {"prix": ["tarif", "tarifs", "cout", "coute", "combien ca coute", "combien coute", "budget", "montant", "combien", "cher", "carte des prix"], "horaire": ["horaires", "ouvert", "ouverte", "ouvrez", "ouverture", "fermez", "ferme", "fermeture", "heure", "heures", "a quelle heure", "jusqu a quelle heure", "dimanche", "lundi", "aujourd hui"], "adresse": ["ou etes vous", "ou se trouve", "situe", "situes", "situee", "acces", "plan", "itineraire", "localisation"], "parking": ["garer", "stationner", "stationnement", "se garer", "voiture", "place de parking"], "humain": ["quelqu un", "une personne", "un humain", "telephone", "appeler", "joindre", "contact", "contacter", "parler a", "numero"], "reserver": ["reservation", "reserve", "rendez vous", "rdv", "prendre rendez vous", "booker", "planity", "creneau", "dispo", "disponibilite", "place"], "carte bancaire": ["cb", "carte bleue", "paiement", "payer", "paye", "espece", "especes", "cheque", "cheques", "sans contact", "moyen de paiement", "moyens de paiement"], "cadeau": ["bon cadeau", "carte cadeau", "offrir", "cheque cadeau", "idee cadeau"], "accessible": ["handicap", "fauteuil", "pmr", "fauteuil roulant", "poussette", "marche", "marches", "accessibilite"], "menu": ["carte", "plats", "plat du jour", "formule", "formules", "manger", "cuisine", "specialite", "specialites", "dessert", "desserts"], "vegetarien": ["vege", "veggie", "vegan", "vegetalien", "sans viande", "vegetarienne"], "allergie": ["allergique", "allergies", "allergene", "allergenes", "intolerance", "intolerant", "gluten", "sans gluten", "celiaque", "lactose", "arachide", "arachides", "fruits a coque"], "emporter": ["a emporter", "take away", "click and collect", "commander", "commande", "livraison", "livrer", "uber eats", "deliveroo"], "groupe": ["groupes", "anniversaire", "privatiser", "anniv", "anniversaire", "privatisation", "repas d entreprise", "seminaire", "evenement", "bande", "20 personnes", "15 personnes", "10 personnes"], "enfant": ["enfants", "bebe", "chaise haute", "menu enfant", "gamin", "petit"], "terrasse": ["dehors", "exterieur", "en terrasse"], "chien": ["chiens", "animal", "animaux", "chat"], "titre restaurant": ["ticket restaurant", "tickets restaurant", "ticket resto", "tickets resto", "titres restaurant", "swile", "carte ticket restaurant"], "midi": ["dejeuner", "le midi", "ce midi", "pause dejeuner"]}, "flows": {"regimes": {"text": "Quel est votre besoin ?", "options": [{"label": "Allergie ou intolérance", "intent": "allergie"}, {"label": "Végétarien ou vegan", "intent": "vege"}, {"label": "Menu enfant", "intent": "enfant"}]}}, "intents": [{"id": "bonjour", "label": "Dire bonjour", "q": ["bonjour", "salut", "hello", "coucou", "bonsoir"], "a": "Bonjour ! Que puis-je faire pour vous ?"}, {"id": "merci", "label": "Merci", "q": ["merci", "merci beaucoup", "super merci", "au revoir", "c est parfait", "top", "ok merci"], "a": "Avec plaisir, à bientôt chez Le Petit Tilleul !"}, {"id": "robot", "label": "Qui êtes-vous ?", "q": ["es tu un robot", "es tu une ia", "suis je en train de parler a une machine", "qui es tu", "tu es chatgpt", "c est un vrai humain"], "a": "Je suis un **assistant automatique**. Je ne rédige rien moi-même : je choisis parmi des réponses écrites et vérifiées par l'équipe de Le Petit Tilleul. Pour une demande particulière, l'équipe vous répond par téléphone.", "chips": ["contact"]}, {"id": "donnees", "label": "Données personnelles", "q": ["que faites vous de mes donnees", "rgpd", "est ce que la conversation est enregistree", "confidentialite", "cookies"], "a": "Cet assistant fonctionne entièrement dans votre navigateur : **aucune conversation n'est enregistrée ni transmise**, aucun cookie n'est déposé."}, {"id": "horaires", "label": "Horaires d'ouverture", "q": ["quels sont vos horaires", "vous etes ouvert quand", "etes vous ouvert le dimanche", "a quelle heure fermez vous", "vous etes ouvert ce soir", "ouvert le lundi"], "a": "Horaires (fictifs) :\n- **Mardi au samedi** : 12 h – 14 h et 19 h – 22 h\n- **Dimanche** : 12 h – 14 h 30\n- **Lundi** : fermé\nLa cuisine prend les dernières commandes 30 minutes avant la fermeture.", "chips": ["reserver", "adresse"]}, {"id": "reserver", "label": "Réserver une table", "q": ["je voudrais reserver une table", "comment reserver", "avez vous de la place ce soir", "reservation pour 4 personnes", "il reste de la place"], "a": "Pour réserver, appelez-nous au **03 00 00 00 01** (numéro fictif) aux heures d'ouverture. Je ne peux pas confirmer de réservation moi-même : c'est l'équipe qui vérifie les places.\nSans réservation, nous gardons quelques tables pour les clients de passage.", "chips": ["groupe", "horaires"]}, {"id": "menu", "label": "Menu et formules", "q": ["quel est le menu", "qu est ce qu on mange", "vous avez une formule", "plat du jour", "c est quoi la carte", "combien coute le menu"], "a": "Exemple de carte (prix fictifs) :\n- **Formule midi** entrée + plat ou plat + dessert : 16,50 €\n- **Plat du jour** : 12,50 €, affiché chaque matin sur notre page Facebook\n- **Menu du soir** : 29 €\nTous nos plats sont faits maison à partir de produits de saison.", "chips": ["vege", "allergie", "emporter"]}, {"id": "allergie", "label": "Allergies", "q": ["je suis allergique", "avez vous des plats sans gluten", "liste des allergenes", "intolerance au lactose", "allergie aux arachides"], "a": "La liste des **14 allergènes** réglementaires est disponible pour chaque plat : demandez-la au service. Plusieurs plats peuvent être adaptés **sans gluten** ou **sans lactose**.\nEn cas d'allergie sévère, prévenez-nous **au moment de la réservation** : notre cuisine manipule tous les allergènes et nous ne pouvons pas exclure les traces.", "chips": ["reserver", "vege"]}, {"id": "vege", "label": "Végétarien et vegan", "q": ["avez vous des plats vegetariens", "vous faites du vegan", "un plat sans viande", "option vegetarienne"], "a": "Oui : la carte propose toujours **au moins un plat végétarien**, et un plat vegan sur demande (prévenez à la réservation de préférence).", "chips": ["menu", "allergie"]}, {"id": "enfant", "label": "Enfants", "q": ["vous avez un menu enfant", "c est adapte aux enfants", "avez vous une chaise haute", "on peut venir avec un bebe"], "a": "Les enfants sont les bienvenus : **menu enfant** à 9 € (fictif), deux chaises hautes et une table à langer.", "chips": ["reserver"]}, {"id": "emporter", "label": "À emporter", "q": ["vous faites a emporter", "je peux commander a emporter", "vous livrez", "livraison a domicile", "click and collect"], "a": "La **vente à emporter** est possible le midi : commandez par téléphone avant 11 h 30, récupérez au comptoir. Nous ne faisons **pas de livraison**.", "chips": ["menu", "contact"]}, {"id": "groupe", "label": "Groupes et privatisation", "q": ["on est un groupe de 15", "repas d anniversaire", "privatiser la salle", "repas d entreprise", "reservation de groupe", "on vient a 15 pour un anniversaire"], "a": "Nous accueillons les groupes **jusqu'à 30 personnes**, avec un menu unique à choisir à l'avance. La salle peut être privatisée certains soirs. Appelez-nous au **03 00 00 00 01** (fictif) pour en parler.", "chips": ["contact"]}, {"id": "terrasse", "label": "Terrasse", "q": ["vous avez une terrasse", "on peut manger dehors", "terrasse chauffee"], "a": "Oui, une **terrasse de 20 couverts**, ouverte d'avril à octobre selon la météo. Elle ne se réserve pas : premier arrivé, premier servi.", "chips": ["horaires"]}, {"id": "adresse", "label": "Adresse et parking", "q": ["ou etes vous situe", "quelle est votre adresse", "comment venir", "ou se garer", "il y a un parking"], "a": "Adresse fictive : **8 place de l'Exemple**. Parking gratuit à 100 m, arrêt de bus juste devant.", "chips": ["horaires", "accessible"]}, {"id": "accessible", "label": "Accessibilité", "q": ["c est accessible en fauteuil", "accessible aux personnes handicapees", "il y a des marches", "on peut venir avec une poussette"], "a": "La salle est **de plain-pied** et les toilettes sont adaptées aux fauteuils roulants.", "chips": ["adresse"]}, {"id": "paiement", "label": "Moyens de paiement", "q": ["vous prenez la carte bancaire", "on peut payer en especes", "titres restaurant", "ticket restaurant", "carte swile", "cheque vacances"], "a": "Nous acceptons la **carte bancaire** (dont sans contact), les **espèces** et les **titres-restaurant** papier et carte (exemple).", "chips": []}, {"id": "chien", "label": "Animaux", "q": ["les chiens sont acceptes", "je peux venir avec mon chien", "animaux acceptes"], "a": "Les chiens calmes et tenus en laisse sont acceptés **en terrasse** (exemple de règle à adapter).", "chips": ["terrasse"]}, {"id": "cadeau", "label": "Bon cadeau", "q": ["vous faites des bons cadeaux", "offrir un repas", "carte cadeau"], "a": "Oui, des **bons cadeaux** du montant de votre choix sont en vente au restaurant, valables 1 an.", "chips": ["contact"]}, {"id": "contact", "label": "Contacter le restaurant", "q": ["je veux parler a quelqu un", "numero de telephone", "comment vous joindre", "adresse mail"], "a": "Joignez l'équipe aux heures d'ouverture :\n- Téléphone : **03 00 00 00 01** (fictif)\n- E-mail : contact@petit-tilleul.example (fictif)"}], "page": {"h1": "Cuisine maison, produits de saison", "p": "Un restaurant de quartier fictif, créé pour la démonstration. Ses clients demandent toujours les mêmes choses : horaires, réservation, allergènes, terrasse.", "try": ["« vous êtes ouvert dimanche ? »", "« c'est combien le menu du midi »", "« je suis alergique au gluten »", "« on peut venir à 15 pour un anniv »", "« vous prenez les tickets resto ? »"]}}, "coiffure": {"meta": {"client": "Atelier Mèche Rebelle (salon fictif de démonstration)"}, "ui": {"name": "Atelier Mèche Rebelle", "initials": "MR", "color": "#1d5c63", "subtitle": "Assistant automatique · exemple fictif", "welcome": "Bonjour, je suis l'assistant de l'**Atelier Mèche Rebelle**. Tarifs, rendez-vous, horaires, couleur : posez votre question.", "notice": "Vous échangez avec un **assistant automatique**, pas avec une personne. Aucune conversation n'est enregistrée. N'indiquez pas de données personnelles ici.", "footer": "Assistant automatique sans IA générative · aucune donnée conservée · exemple fictif", "human": "contact", "threshold": 0.55, "start": [{"label": "Prendre rendez-vous", "intent": "reserver"}, {"label": "Tarifs", "intent": "prix"}, {"label": "Horaires", "intent": "horaires"}, {"label": "Couleur et mèches", "intent": "couleur"}]}, "synonyms": {"prix": ["tarif", "tarifs", "cout", "coute", "combien ca coute", "combien coute", "budget", "montant", "combien", "cher", "carte des prix"], "horaire": ["horaires", "ouvert", "ouverte", "ouvrez", "ouverture", "fermez", "ferme", "fermeture", "heure", "heures", "a quelle heure", "jusqu a quelle heure", "dimanche", "lundi", "aujourd hui"], "adresse": ["ou etes vous", "ou se trouve", "situe", "situes", "situee", "acces", "plan", "itineraire", "localisation"], "parking": ["garer", "stationner", "stationnement", "se garer", "voiture", "place de parking"], "humain": ["quelqu un", "une personne", "un humain", "telephone", "appeler", "joindre", "contact", "contacter", "parler a", "numero"], "reserver": ["reservation", "reserve", "rendez vous", "rdv", "prendre rendez vous", "booker", "planity", "creneau", "dispo", "disponibilite", "place"], "carte bancaire": ["cb", "carte bleue", "paiement", "payer", "paye", "espece", "especes", "cheque", "cheques", "sans contact", "moyen de paiement", "moyens de paiement"], "cadeau": ["bon cadeau", "carte cadeau", "offrir", "cheque cadeau", "idee cadeau"], "accessible": ["handicap", "fauteuil", "pmr", "fauteuil roulant", "poussette", "marche", "marches", "accessibilite"], "coupe": ["couper", "coiffure", "brushing", "shampoing", "shampooing", "degrade", "carre", "frange", "pointes", "rafraichir"], "homme": ["hommes", "barbe", "barbier", "tondeuse", "mec", "monsieur"], "enfant": ["enfants", "fils", "fille", "gamin", "ado", "adolescent"], "couleur": ["coloration", "colo", "meche", "meches", "balayage", "decoloration", "blond", "racines", "teinture", "ombre", "gloss"], "annuler": ["annulation", "annule", "decaler", "deplacer", "reporter", "retard", "en retard", "empecher"], "mariage": ["mariee", "chignon", "attache", "ceremonie", "evenement", "bapteme"], "produit": ["produits", "shampoing a acheter", "soin", "masque", "huile", "vendez"]}, "flows": {}, "intents": [{"id": "bonjour", "label": "Dire bonjour", "q": ["bonjour", "salut", "hello", "coucou", "bonsoir"], "a": "Bonjour ! Que puis-je faire pour vous ?"}, {"id": "merci", "label": "Merci", "q": ["merci", "merci beaucoup", "super merci", "au revoir", "c est parfait", "top", "ok merci"], "a": "Avec plaisir, à bientôt chez l'Atelier Mèche Rebelle !"}, {"id": "robot", "label": "Qui êtes-vous ?", "q": ["es tu un robot", "es tu une ia", "suis je en train de parler a une machine", "qui es tu", "tu es chatgpt", "c est un vrai humain"], "a": "Je suis un **assistant automatique**. Je ne rédige rien moi-même : je choisis parmi des réponses écrites et vérifiées par l'équipe de l'Atelier Mèche Rebelle. Pour un conseil sur vos cheveux, une coiffeuse vous répond au salon.", "chips": ["contact"]}, {"id": "donnees", "label": "Données personnelles", "q": ["que faites vous de mes donnees", "rgpd", "est ce que la conversation est enregistree", "confidentialite", "cookies"], "a": "Cet assistant fonctionne entièrement dans votre navigateur : **aucune conversation n'est enregistrée ni transmise**, aucun cookie n'est déposé."}, {"id": "horaires", "label": "Horaires", "q": ["quels sont vos horaires", "vous etes ouvert le lundi", "ouvert le samedi", "a quelle heure fermez vous", "ouvert entre midi et deux"], "a": "Horaires (fictifs) :\n- **Mardi au vendredi** : 9 h – 19 h, sans interruption\n- **Samedi** : 8 h 30 – 17 h\n- **Dimanche et lundi** : fermé", "chips": ["reserver"]}, {"id": "reserver", "label": "Prendre rendez-vous", "q": ["je voudrais prendre rendez vous", "comment prendre rdv", "vous avez de la place samedi", "sans rendez vous", "vous prenez sans rendez vous", "un creneau demain"], "a": "Rendez-vous par téléphone au **03 00 00 00 02** (fictif) ou en ligne depuis notre site. Je ne vois pas l'agenda : c'est l'équipe qui confirme le créneau.\nSans rendez-vous : possible pour une coupe simple **en semaine**, selon l'affluence.", "chips": ["prix", "annuler"]}, {"id": "prix", "label": "Tarifs", "q": ["quels sont vos tarifs", "combien coute une coupe", "prix d une coupe femme", "c est combien un brushing", "prix coupe homme"], "a": "Tarifs (fictifs) :\n- **Coupe femme** shampoing + brushing : 38 €\n- **Coupe homme** : 22 € · avec barbe : 30 €\n- **Enfant** (–12 ans) : 15 €\n- **Couleur** : à partir de 45 €\n- **Mèches / balayage** : à partir de 65 €\nLe prix final dépend de la longueur : il vous est annoncé avant le début de la prestation.", "chips": ["reserver", "couleur"]}, {"id": "couleur", "label": "Couleur et mèches", "q": ["vous faites des balayages", "je veux faire une couleur", "combien coute une coloration", "test allergie couleur", "decoloration"], "a": "Couleur, mèches, balayage, gloss : un **diagnostic** est fait avant chaque prestation. Pour une première couleur, un **test d'allergie** est proposé 48 h avant.\nComptez 1 h 30 à 3 h selon la technique.", "chips": ["prix", "reserver"]}, {"id": "homme", "label": "Coupe homme et barbe", "q": ["vous coiffez les hommes", "taille de barbe", "barbier", "coupe homme"], "a": "Oui : **coupe homme** 22 € et **coupe + barbe** 30 € (prix fictifs), environ 30 minutes.", "chips": ["reserver"]}, {"id": "enfant", "label": "Enfants", "q": ["vous coiffez les enfants", "coupe enfant", "prix pour mon fils"], "a": "Oui, **coupe enfant** (–12 ans) à 15 € (fictif), le mercredi et le samedi de préférence.", "chips": ["reserver"]}, {"id": "mariage", "label": "Mariage et chignon", "q": ["coiffure de mariage", "chignon pour une ceremonie", "vous vous deplacez pour un mariage", "essai coiffure mariee"], "a": "Coiffures de cérémonie et chignons sur rendez-vous, avec **essai** conseillé un mois avant. Pour un mariage, contactez-nous au moins 2 mois à l'avance.", "chips": ["contact"]}, {"id": "annuler", "label": "Annuler ou décaler", "q": ["je dois annuler mon rendez vous", "decaler mon rdv", "je vais etre en retard", "conditions d annulation"], "a": "Merci de prévenir **au moins 24 h avant** par téléphone au **03 00 00 00 02** (fictif). En cas de retard de plus de 15 minutes, la prestation peut être raccourcie ou reportée.", "chips": ["contact"]}, {"id": "produit", "label": "Produits", "q": ["vous vendez des produits", "quel shampoing utilisez vous", "acheter un soin"], "a": "Nous vendons au salon les soins utilisés pendant les prestations. Demandez conseil à votre coiffeuse selon votre type de cheveux.", "chips": []}, {"id": "adresse", "label": "Adresse et parking", "q": ["ou etes vous situe", "quelle est votre adresse", "ou se garer"], "a": "Adresse fictive : **3 rue de l'Exemple**. Places en zone bleue devant le salon.", "chips": ["horaires"]}, {"id": "accessible", "label": "Accessibilité", "q": ["c est accessible en fauteuil", "il y a des marches"], "a": "Le salon est **de plain-pied** et un bac à shampoing est adapté.", "chips": []}, {"id": "paiement", "label": "Moyens de paiement", "q": ["vous prenez la carte", "paiement en especes", "cheque accepte"], "a": "Carte bancaire, sans contact et espèces acceptés (exemple).", "chips": []}, {"id": "cadeau", "label": "Bon cadeau", "q": ["vous faites des bons cadeaux", "offrir une coupe", "carte cadeau"], "a": "Oui, **bons cadeaux** en vente au salon, du montant ou de la prestation de votre choix.", "chips": ["contact"]}, {"id": "contact", "label": "Contacter le salon", "q": ["je veux parler a quelqu un", "numero de telephone", "comment vous joindre"], "a": "L'équipe répond aux heures d'ouverture :\n- Téléphone : **03 00 00 00 02** (fictif)\n- E-mail : bonjour@meche-rebelle.example (fictif)"}], "page": {"h1": "Coupe, couleur et conseils, sans attendre au téléphone", "p": "Un salon de coiffure fictif, créé pour la démonstration. Le téléphone sonne pendant les coupes pour les mêmes questions : prix, créneaux, horaires.", "try": ["« combien une coupe homme ? »", "« vous prenez sans rdv »", "« je veux faire un balyage »", "« je vais etre en retard »", "« ouvert le lundi ? »"]}}, "institut": {"meta": {"client": "Institut Lune d'Ambre (institut fictif de démonstration)"}, "ui": {"name": "Institut Lune d'Ambre", "initials": "LA", "color": "#7a3e65", "subtitle": "Assistant automatique · exemple fictif", "welcome": "Bonjour, je suis l'assistant de l'**Institut Lune d'Ambre**. Soins, épilations, tarifs, rendez-vous, bons cadeaux : posez votre question.", "notice": "Vous échangez avec un **assistant automatique**, pas avec une personne. Aucune conversation n'est enregistrée. N'indiquez pas de données personnelles ici.", "footer": "Assistant automatique sans IA générative · aucune donnée conservée · exemple fictif", "human": "contact", "threshold": 0.55, "start": [{"label": "Nos soins", "intent": "soins"}, {"label": "Tarifs épilation", "intent": "epilation"}, {"label": "Prendre rendez-vous", "intent": "reserver"}, {"label": "Offrir un bon cadeau", "intent": "cadeau"}]}, "synonyms": {"prix": ["tarif", "tarifs", "cout", "coute", "combien ca coute", "combien coute", "budget", "montant", "combien", "cher", "carte des prix"], "horaire": ["horaires", "ouvert", "ouverte", "ouvrez", "ouverture", "fermez", "ferme", "fermeture", "heure", "heures", "a quelle heure", "jusqu a quelle heure", "dimanche", "lundi", "aujourd hui"], "adresse": ["ou etes vous", "ou se trouve", "situe", "situes", "situee", "acces", "plan", "itineraire", "localisation"], "parking": ["garer", "stationner", "stationnement", "se garer", "voiture", "place de parking"], "humain": ["quelqu un", "une personne", "un humain", "telephone", "appeler", "joindre", "contact", "contacter", "parler a", "numero"], "reserver": ["reservation", "reserve", "rendez vous", "rdv", "prendre rendez vous", "booker", "planity", "creneau", "dispo", "disponibilite", "place"], "carte bancaire": ["cb", "carte bleue", "paiement", "payer", "paye", "espece", "especes", "cheque", "cheques", "sans contact", "moyen de paiement", "moyens de paiement"], "cadeau": ["bon cadeau", "carte cadeau", "offrir", "cheque cadeau", "idee cadeau"], "accessible": ["handicap", "fauteuil", "pmr", "fauteuil roulant", "poussette", "marche", "marches", "accessibilite"], "epilation": ["epiler", "cire", "maillot", "aisselles", "jambes", "sourcils", "duvet", "integral", "laser"], "soin": ["soins", "visage", "massage", "masser", "modelage", "gommage", "detente", "spa", "hammam", "drainage"], "ongle": ["ongles", "manucure", "pedicure", "vernis", "semi permanent", "semi permanant", "semipermanent", "gel", "pose", "capsules", "beaute des pieds", "beaute des mains"], "enceinte": ["grossesse", "femme enceinte", "maman", "allaitement"], "annuler": ["annulation", "annule", "decaler", "deplacer", "reporter", "retard", "en retard"], "homme": ["hommes", "mari", "copain", "mixte", "monsieur"]}, "flows": {}, "intents": [{"id": "bonjour", "label": "Dire bonjour", "q": ["bonjour", "salut", "hello", "coucou", "bonsoir"], "a": "Bonjour ! Que puis-je faire pour vous ?"}, {"id": "merci", "label": "Merci", "q": ["merci", "merci beaucoup", "super merci", "au revoir", "c est parfait", "top", "ok merci"], "a": "Avec plaisir, à bientôt chez l'Institut Lune d'Ambre !"}, {"id": "robot", "label": "Qui êtes-vous ?", "q": ["es tu un robot", "es tu une ia", "suis je en train de parler a une machine", "qui es tu", "tu es chatgpt", "c est un vrai humain"], "a": "Je suis un **assistant automatique**. Je ne rédige rien moi-même : je choisis parmi des réponses écrites et vérifiées par l'équipe de l'Institut Lune d'Ambre. Pour une question de santé ou de peau, une esthéticienne vous répond directement.", "chips": ["contact"]}, {"id": "donnees", "label": "Données personnelles", "q": ["que faites vous de mes donnees", "rgpd", "est ce que la conversation est enregistree", "confidentialite", "cookies"], "a": "Cet assistant fonctionne entièrement dans votre navigateur : **aucune conversation n'est enregistrée ni transmise**, aucun cookie n'est déposé."}, {"id": "soins", "label": "Nos soins", "q": ["quels soins proposez vous", "vos prestations", "un soin du visage", "vous faites des massages", "massage du dos", "qu est ce que vous faites"], "a": "Exemples de prestations (prix fictifs) :\n- **Soin du visage** éclat, 1 h : 55 €\n- **Modelage détente** du dos, 30 min : 35 €\n- **Épilations** : voir les tarifs\n- **Beauté des mains** + semi-permanent : 35 €\nLes modelages sont des soins de bien-être, sans but thérapeutique.", "chips": ["epilation", "reserver", "ongle"]}, {"id": "epilation", "label": "Tarifs épilation", "q": ["prix epilation", "combien coute une epilation maillot", "epilation des jambes", "epilation sourcils", "vous faites le laser"], "a": "Épilation à la cire (prix fictifs) :\n- **Sourcils** : 10 €\n- **Aisselles** : 12 €\n- **Maillot classique** : 15 € · intégral : 30 €\n- **Demi-jambes** : 20 € · jambes complètes : 30 €\nPas d'épilation laser à l'institut.", "chips": ["reserver"]}, {"id": "ongle", "label": "Ongles", "q": ["vous faites le semi permanent", "pose de vernis", "manucure", "pedicure", "pose gel"], "a": "Beauté des mains ou des pieds avec **vernis semi-permanent** : 35 € (fictif), environ 1 h. Dépose seule : 10 €.", "chips": ["reserver"]}, {"id": "reserver", "label": "Prendre rendez-vous", "q": ["je voudrais prendre rendez vous", "comment reserver", "vous avez de la place samedi", "sans rendez vous", "un creneau cette semaine"], "a": "Rendez-vous par téléphone au **03 00 00 00 03** (fictif) ou en ligne depuis notre site. Je n'ai pas accès à l'agenda : l'équipe confirme votre créneau.", "chips": ["annuler", "soins"]}, {"id": "horaires", "label": "Horaires", "q": ["quels sont vos horaires", "vous etes ouvert le lundi", "ouvert le samedi", "a quelle heure fermez vous"], "a": "Horaires (fictifs) :\n- **Mardi au vendredi** : 9 h 30 – 19 h\n- **Samedi** : 9 h – 16 h\n- **Dimanche et lundi** : fermé", "chips": ["reserver"]}, {"id": "cadeau", "label": "Bon cadeau", "q": ["vous faites des bons cadeaux", "offrir un soin", "carte cadeau", "idee cadeau pour noel", "cadeau pour ma mere"], "a": "Oui : **bons cadeaux** pour un soin ou un montant libre, valables 1 an, à acheter à l'institut ou par téléphone. Joliment emballés, prêts à offrir.", "chips": ["soins", "contact"]}, {"id": "enceinte", "label": "Femme enceinte", "q": ["je suis enceinte", "soin pendant la grossesse", "massage femme enceinte", "epilation enceinte"], "a": "Certains soins sont adaptés pendant la grossesse, d'autres non. **Signalez-la à la prise de rendez-vous** : l'esthéticienne vous orientera. En cas de doute, demandez l'avis de votre sage-femme ou de votre médecin.", "chips": ["contact"]}, {"id": "homme", "label": "Soins pour hommes", "q": ["vous recevez les hommes", "soin pour homme", "epilation homme", "c est mixte"], "a": "L'institut est **mixte** : soins du visage, modelages et épilations pour hommes sur rendez-vous.", "chips": ["soins", "reserver"]}, {"id": "annuler", "label": "Annuler ou décaler", "q": ["je dois annuler mon rendez vous", "decaler mon rdv", "je vais etre en retard", "conditions d annulation"], "a": "Merci de prévenir **au moins 24 h avant** au **03 00 00 00 03** (fictif). Un retard important peut réduire la durée du soin.", "chips": ["contact"]}, {"id": "adresse", "label": "Adresse et parking", "q": ["ou etes vous situe", "quelle est votre adresse", "ou se garer"], "a": "Adresse fictive : **15 avenue de l'Exemple**. Parking gratuit dans la cour.", "chips": ["horaires"]}, {"id": "accessible", "label": "Accessibilité", "q": ["c est accessible en fauteuil", "il y a des marches"], "a": "Une cabine est **de plain-pied** et accessible en fauteuil roulant : précisez-le à la réservation.", "chips": []}, {"id": "paiement", "label": "Moyens de paiement", "q": ["vous prenez la carte", "paiement en especes", "cheque accepte"], "a": "Carte bancaire, espèces et chèques acceptés (exemple).", "chips": []}, {"id": "contact", "label": "Contacter l'institut", "q": ["je veux parler a quelqu un", "numero de telephone", "comment vous joindre"], "a": "L'équipe répond aux heures d'ouverture :\n- Téléphone : **03 00 00 00 03** (fictif)\n- E-mail : rdv@lune-ambre.example (fictif)"}], "page": {"h1": "Soins, épilations et beauté des mains, tout est expliqué", "p": "Un institut de beauté fictif, créé pour la démonstration. Les mêmes questions reviennent : prix d'une épilation, créneaux, bons cadeaux.", "try": ["« combien le maillot intégral »", "« je suis enceinte, je peux venir ? »", "« idée cadeau pour ma mère »", "« vous faites le semi permanant »", "« c'est mixte ? »"]}}};
+const L={"restaurant": "Restaurant", "coiffure": "Salon de coiffure", "institut": "Institut de beauté"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const mas=document.getElementById('mascot'),bub=document.getElementById('bub'),mic=document.getElementById('mic'),snd=document.getElementById('snd'),vnote=document.getElementById('vnote');
+let cur=null,used=false,voiceOn=true,rec=null,listening=false;
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setMood(m,t){mas.setAttribute('class',m);if(t)bub.textContent=t}
+function plain(t){return String(t).replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^- /gm,'').replace(/\(fictif\)|\(numéro fictif\)|\(prix fictifs\)|\(fictifs\)/g,'').replace(/(\d) h (\d)/g,'$1 heures $2').replace(/(\d) h\b/g,'$1 heures').replace(/ – /g,' à ').replace(/–(\d)/g,'moins de $1').replace(/ {2,}/g,' ')}
+function stopTalk(){if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+function think(){setMood('write','J\'écris…')}
+function say(t){
+  const txt=plain(t);const one=txt.replace(/\s+/g,' ').replace(/ :/g,' :').trim();const first=one.length>110?one.slice(0,107).replace(/\s\S*$/,'')+'…':one;
+  if(!(TTS&&voiceOn&&used)){setMood('talk',first);setTimeout(()=>{if(mas.getAttribute('class')==='talk')setMood('')},1600);return}
+  stopTalk();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=1.05;
+  const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang));if(v)u.voice=v;
+  setMood('talk',first);let st=false;u.onstart=()=>{st=true};u.onend=u.onerror=()=>setMood('');setTimeout(()=>{if(!st&&mas.getAttribute('class')==='talk')setMood('')},2500);
+  speechSynthesis.speak(u);
+}
+document.getElementById('bot').addEventListener('pointerdown',()=>{used=true},true);
+document.getElementById('bot').addEventListener('keydown',()=>{used=true},true);
+if(TTS){snd.hidden=false;snd.addEventListener('click',()=>{voiceOn=!voiceOn;used=true;snd.setAttribute('aria-pressed',voiceOn);snd.querySelector('span').textContent=voiceOn?'Voix activée':'Voix coupée';if(!voiceOn){stopTalk();setMood('')}})}
+if(SR){
+  mic.hidden=false;vnote.textContent='Dictée vocale : selon le navigateur, votre voix est transcrite par le service de reconnaissance de celui-ci (Google pour Chrome). Rien n\'est conservé par ce site.';
+  mic.addEventListener('click',()=>{
+    used=true;if(listening){try{rec.stop()}catch(e){};return}
+    stopTalk();rec=new SR();rec.lang='fr-FR';rec.interimResults=false;rec.maxAlternatives=1;
+    rec.onstart=()=>{listening=true;mic.classList.add('rec');mic.querySelector('span').textContent='Je vous écoute… (stop)';setMood('listen','Je vous écoute…')};
+    rec.onresult=e=>{const q=e.results[0][0].transcript.trim();if(q&&cur)cur.ask(q)};
+    rec.onerror=e=>{setMood('',e.error==='not-allowed'?'Le micro est bloqué : autorisez-le dans le navigateur, ou écrivez-moi.':'Je n\'ai pas bien entendu. Réessayez ou écrivez-moi.')};
+    rec.onend=()=>{listening=false;mic.classList.remove('rec');mic.querySelector('span').textContent='Parler';if(mas.getAttribute('class')==='listen')setMood('')};
+    try{rec.start()}catch(e){setMood('','Le micro n\'est pas disponible ici. Écrivez-moi !')}
+  });
+}else vnote.textContent='La dictée vocale n\'est pas disponible sur ce navigateur : utilisez le micro de votre clavier ou écrivez votre question.';
+const bot=document.getElementById('bot');
+function show(k){
+  if(!D[k])k='restaurant';
+  const kb=D[k];
+  document.documentElement.style.setProperty('--c',kb.ui.color);
+  document.getElementById('shop').textContent=kb.ui.name+' · '+L[k]+' (exemple fictif)';
+  document.getElementById('h1').textContent=kb.page.h1;
+  document.getElementById('p').textContent=kb.page.p;
+  document.getElementById('try').innerHTML=kb.page.try.map(t=>'<li>'+esc(t)+'</li>').join('');
+  document.querySelectorAll('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  bot.innerHTML='';
+  stopTalk();
+  AssistantFAQ.init({kb:JSON.parse(JSON.stringify(kb)),mode:'inline',target:'#bot',onSay:say,onThink:think}).then(b=>{cur=b});
+  setMood('', 'Bonjour ! Écrivez-moi ou parlez-moi.');
+}
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.k);if(location.hash!=='#'+b.dataset.k)history.replaceState(null,'','#'+b.dataset.k)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body></html>
