@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- MAQUETTE : retirer la ligne suivante le jour de la mise en ligne -->
+<meta name="robots" content="noindex">
+<title>Ib garage 25 · Garage automobile à Bethoncourt</title>
+<meta name="description" content="Garage automobile à Bethoncourt : entretien, réparation, pneus, nettoyage. 5,0 sur 70 avis Google.">
+<meta name="theme-color" content="#0e0f10">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#0e0f10;--bg2:#16181a;--line:#2a2d30;--txt:#f2efe9;--mute:#8d9196;--acc:#e0662b;--acc2:#ff8a4c;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.maq{position:fixed;top:0;left:0;right:0;z-index:90;height:26px;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#140a05;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+/* nav */
+.nav{position:fixed;top:26px;left:0;right:0;z-index:80;transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(14,15,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em}.logo b{color:var(--acc)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;letter-spacing:.01em;transition:transform .4s var(--ease),background .3s,box-shadow .4s}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--acc);color:#140a05;box-shadow:0 10px 40px -10px rgba(224,102,43,.6)}
+.btn.pri:hover{transform:translateY(-3px);background:var(--acc2);box-shadow:0 18px 50px -10px rgba(224,102,43,.8)}
+.btn.sec{border:1px solid var(--line);color:var(--txt)}
+.btn.sec:hover{border-color:var(--txt);transform:translateY(-3px)}
+.btn.sm{height:42px;padding:0 18px;font-size:13px}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 75% 45%,rgba(224,102,43,.22),transparent 70%),radial-gradient(30% 30% at 15% 90%,rgba(255,255,255,.05),transparent 70%);animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-4%,3%) scale(1.08)}}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(60% 60% at 70% 45%,#000 10%,transparent 75%);opacity:.35}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;width:100%}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+.kick i.off{background:#6b6f74;animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+h1{font-weight:800;font-size:clamp(64px,11vw,168px);line-height:.86;letter-spacing:-.055em;margin:22px 0 26px;text-transform:uppercase}
+h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .l span{display:inline-block;transform:translateY(110%);animation:up 1.1s var(--ease) forwards}
+h1 .l:nth-child(2) span{animation-delay:.12s}
+h1 .l:nth-child(3) span{animation-delay:.24s;color:var(--acc)}
+@keyframes up{to{transform:none}}
+.lede{display:flex;gap:14px;flex-wrap:wrap;font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--txt);margin-bottom:34px}
+.lede span{opacity:0;animation:fade .8s var(--ease) forwards}
+.lede span:nth-child(1){animation-delay:.6s}.lede span:nth-child(2){animation-delay:.72s}.lede span:nth-child(3){animation-delay:.84s}
+.lede em{font-style:normal;color:var(--acc)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .9s var(--ease) 1s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* gauge */
+.gauge{position:relative;width:100%;max-width:440px;margin-left:auto;aspect-ratio:1;opacity:0;animation:fade 1s var(--ease) .4s forwards}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.g-track{fill:none;stroke:var(--line);stroke-width:14;stroke-linecap:round}
+.g-arc{fill:none;stroke:url(#gr);stroke-width:14;stroke-linecap:round;stroke-dasharray:0 1000;animation:arc 2.2s var(--ease) .7s forwards}
+@keyframes arc{to{stroke-dasharray:var(--len) 1000}}
+.g-tick{stroke:var(--mute);stroke-width:2}
+.g-tick.big{stroke:var(--txt);stroke-width:3}
+.g-num{fill:var(--mute);font-size:15px;font-weight:700;text-anchor:middle}
+.needle{transform-origin:200px 200px;transform:rotate(-135deg);animation:needle 2.2s var(--ease) .7s forwards}
+@keyframes needle{to{transform:rotate(135deg)}}
+.g-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:22%}
+.g-score{font-size:clamp(64px,8vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.g-stars{color:var(--acc);letter-spacing:4px;font-size:18px;margin:6px 0 4px}
+.g-lab{font-size:13px;color:var(--mute);font-weight:600}
+/* marquee */
+.band{background:var(--acc);color:#140a05;overflow:hidden;white-space:nowrap;padding:20px 0;transform:rotate(-2deg) scale(1.04);margin:10px 0 40px}
+.band .track{display:inline-flex;animation:mq 22s linear infinite}
+.band span{font-weight:800;font-size:clamp(28px,4vw,52px);letter-spacing:-.03em;text-transform:uppercase;padding-right:40px}
+.band span::after{content:"✦";padding-left:40px;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 0}
+.lab{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+h2{font-weight:800;font-size:clamp(42px,6vw,88px);line-height:.95;letter-spacing:-.045em}
+h2 .o{color:#5d6268}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:34px 30px 30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.card::before{content:"";position:absolute;inset:auto -30% -60% auto;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(224,102,43,.35),transparent 65%);opacity:0;transition:opacity .5s}
+.card:hover{transform:translateY(-8px);border-color:#3b3f43}.card:hover::before{opacity:1}
+.card .n{font-size:14px;font-weight:700;color:var(--mute)}
+.card svg{width:54px;height:54px;color:var(--acc);margin:26px 0}
+.card h3{font-size:32px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.card p{color:var(--mute);margin-top:10px;font-size:15px;line-height:1.5}
+/* avis */
+.avis{border-top:1px solid var(--line)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.q{border-left:2px solid var(--acc);padding:6px 0 6px 24px}
+.q p{font-size:clamp(20px,1.9vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.q small{display:block;margin-top:16px;color:var(--mute);font-size:13px;font-weight:600}
+.big5{display:flex;align-items:baseline;gap:18px;margin-top:70px;flex-wrap:wrap}
+.big5 b{font-size:clamp(90px,14vw,200px);font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--acc)}
+.big5 span{font-size:18px;color:var(--mute);font-weight:600}
+.big5 a{border-bottom:1px solid var(--acc);color:var(--txt);padding-bottom:2px}
+/* infos */
+.infos{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;margin-top:56px}
+.days{list-style:none}
+.days li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600}
+.days li span:first-child{text-transform:capitalize}
+.days li.today{color:var(--acc)}
+.days li.off span:last-child{color:var(--mute)}
+.addr{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.addr small{display:block;font-size:16px;color:var(--mute);font-weight:600;margin-top:12px;letter-spacing:0}
+.infos .btn{margin-top:28px}
+/* final */
+.final{text-align:center;padding:140px 0 120px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(224,102,43,.25),transparent 70%)}
+.final h2{font-size:clamp(56px,10vw,150px);position:relative}
+.tel{display:inline-block;position:relative;margin:34px 0 0;font-size:clamp(34px,5.5vw,72px);font-weight:800;letter-spacing:-.04em;color:var(--acc);transition:transform .4s var(--ease)}
+.tel:hover{transform:scale(1.04)}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+dialog{margin:auto;max-width:520px;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:30px;line-height:1.6;font-size:14px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.miss{color:var(--acc)}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:85;display:none}
+.mbar .btn{width:100%;justify-content:center}
+@media (max-width:900px){
+  .hero{padding:120px 0 40px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr}
+  .gauge{max-width:300px;margin:10px auto 0}
+  .cards,.quotes,.infos{grid-template-columns:1fr}
+  .card{min-height:auto}
+  section{padding:80px 0}
+  .nav .btn{display:none}
+  .mbar{display:block}
+  .ctas .btn{flex:1 1 100%;justify-content:center;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}h1 .l span,.lede span,.ctas,.gauge{opacity:1;transform:none}.rv{opacity:1;transform:none}.g-arc{stroke-dasharray:var(--len) 1000}.needle{transform:rotate(135deg)}}
+</style>
+</head>
+<body>
+<div class="maq">Maquette · proposition non officielle</div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#top" class="logo">Ib garage <b>25</b></a>
+  <a class="btn pri sm" href="tel:+33659637961">Appeler</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <p class="kick"><i id="dot"></i><span id="etat">Garage automobile · Bethoncourt</span></p>
+      <h1><span class="l"><span>Ib</span></span><span class="l"><span>garage</span></span><span class="l"><span>25.</span></span></h1>
+      <p class="lede"><span>Entretien.</span><span>Pneus.</span><span><em>Nettoyage.</em></span></p>
+      <div class="ctas">
+        <a class="btn pri" href="tel:+33659637961"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>06 59 63 79 61</a>
+        <a class="btn sec" href="#infos">Horaires &amp; accès</a>
+      </div>
+    </div>
+    <div class="gauge" aria-label="Note Google 5,0 sur 5, 70 avis">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7a3214"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient></defs>
+        <g id="ticks"></g>
+        <path class="g-track" d="M 72.7 327.3 A 180 180 0 1 1 327.3 327.3"/>
+        <path class="g-arc" id="arc" d="M 72.7 327.3 A 180 180 0 1 1 327.3 327.3"/>
+        <g class="needle"><path d="M200 8 L211 40 L189 40 Z" fill="#f2efe9"/></g>
+      </svg>
+      <div class="g-center"><div class="g-score" id="score">0,0</div><div class="g-stars">★★★★★</div><div class="g-lab">70 avis Google</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band"><div class="track" id="track"></div></div>
+
+<section id="services"><div class="wrap">
+  <p class="lab rv">Services</p>
+  <h2 class="rv" style="--d:.08s">Votre voiture.<br><span class="o">Nos mains.</span></h2>
+  <div class="cards">
+    <div class="card rv" style="--d:.1s"><span class="n">01</span><div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+      <h3>Entretien &amp; réparation</h3><p>Véhicules légers. Diagnostic expliqué clairement.</p></div></div>
+    <div class="card rv" style="--d:.2s"><span class="n">02</span><div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg>
+      <h3>Pneus</h3><p>Remplacement et montage.</p></div></div>
+    <div class="card rv" style="--d:.3s"><span class="n">03</span><div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+      <h3>Nettoyage</h3><p>Votre véhicule rendu propre.</p></div></div>
+  </div>
+</div></section>
+
+<section class="avis"><div class="wrap">
+  <p class="lab rv">Ils en parlent</p>
+  <h2 class="rv" style="--d:.08s">70 avis.<br><span class="o">Tous 5 étoiles.</span></h2>
+  <div class="quotes">
+    <div class="q rv" style="--d:.1s"><p>« Prise en charge rapide et efficace. »</p><small>Myriam · Avis Google, déc. 2026</small></div>
+    <div class="q rv" style="--d:.2s"><p>« Service impeccable, personnel aux petits soins. »</p><small>Younes · Avis Google, déc. 2026</small></div>
+    <div class="q rv" style="--d:.3s"><p>« Prix très compétitif, je recommande. »</p><small>Younes · Avis Google, déc. 2026</small></div>
+  </div>
+  <div class="big5 rv"><b>5,0</b><span>sur Google · relevé le 18/12/2026 · <a href="https://www.google.com/maps/place/Ib+garage+25/@47.5230279,6.799059,17z/data=!4m6!3m5!1s0x479217122d00296f:0x6cdb3aa73bac3b0f!8m2!3d47.5230279!4d6.799059!16s%2Fg%2F11ypbnyh55" target="_blank" rel="noopener">Lire les avis</a></span></div>
+</div></section>
+
+<section id="infos" style="border-top:1px solid var(--line)"><div class="wrap">
+  <p class="lab rv">Infos pratiques</p>
+  <h2 class="rv" style="--d:.08s">Passez<br><span class="o">au garage.</span></h2>
+  <div class="infos">
+    <ul class="days rv" id="days"></ul>
+    <div class="rv" style="--d:.1s">
+      <p class="addr">6 impasse du Champ des Moles<small>25200 Bethoncourt · Fermé le dimanche</small></p>
+      <a class="btn sec" href="https://www.google.com/maps/dir/?api=1&destination=47.5230279,6.799059" target="_blank" rel="noopener">Itinéraire →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="rv">Un devis ?<br><span class="o">Appelez.</span></h2>
+  <a class="tel rv" style="--d:.15s" href="tel:+33659637961">06 59 63 79 61</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="y"></span> Ib garage 25 · <button type="button" id="om">Mentions légales</button></span>
+  <span>Site réalisé par Nacre Studio</span>
+</div></footer>
+<dialog id="ml"><h3 style="margin-bottom:12px">Mentions légales</h3>
+<p><strong>Éditeur :</strong> IB GARAGE 25, SAS, 6 impasse du Champ des Moles, 25200 Bethoncourt</p>
+<p><strong>SIRET :</strong> 990 630 204 00016</p>
+<p><strong>Responsable de la publication :</strong> <span class="miss">à compléter</span></p>
+<p><strong>Téléphone :</strong> 06 59 63 79 61</p>
+<p><strong>Hébergement :</strong> Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis</p>
+<p style="margin-top:12px">Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</p>
+<p style="margin-top:18px"><button class="btn sec sm" onclick="this.closest('dialog').close()">Fermer</button></p></dialog>
+
+<div class="mbar"><a class="btn pri" href="tel:+33659637961"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Appeler le garage</a></div>
+
+<script>
+const $=s=>document.querySelector(s);
+$("#y").textContent=new Date().getFullYear();
+$("#om").onclick=()=>$("#ml").showModal();
+// marquee
+const words=["Entretien","Réparation","Pneus","Nettoyage","5,0 sur Google","Bethoncourt"];
+$("#track").innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join("");
+// gauge ticks + arc length
+const arc=$("#arc"),len=arc.getTotalLength();arc.style.setProperty("--len",len);
+let t="";for(let i=0;i<=50;i++){const a=(-225+i*5.4)*Math.PI/180,big=i%10===0,r1=big?150:158,r2=166;
+ t+=`<line class="g-tick ${big?"big":""}" x1="${200+r1*Math.cos(a)}" y1="${200+r1*Math.sin(a)}" x2="${200+r2*Math.cos(a)}" y2="${200+r2*Math.sin(a)}"/>`;
+ if(big)t+=`<text class="g-num" x="${200+128*Math.cos(a)}" y="${205+128*Math.sin(a)}">${i/10}</text>`;}
+$("#ticks").innerHTML=t;
+// score count
+const sc=$("#score"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(reduce)sc.textContent="5,0";else setTimeout(()=>{const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/2200),e=1-Math.pow(1-p,4);sc.textContent=(5*e).toFixed(1).replace(".",",");if(p<1)requestAnimationFrame(f)})(t0)},700);
+// horaires (fiche Google du 18/12/2026)
+const H={lundi:"9h – 12h · 13h30 – 18h30",mardi:"9h – 12h · 13h30 – 18h30",mercredi:"9h – 12h · 13h30 – 18h30",jeudi:"9h – 12h · 13h30 – 18h30",vendredi:"9h – 12h · 13h30 – 18h30",samedi:"9h – 12h · 13h30 – 18h30",dimanche:""};
+const J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],now=new Date(),td=J[now.getDay()];
+$("#days").innerHTML=Object.keys(H).map(j=>`<li class="${j===td?"today":""} ${H[j]?"":"off"}"><span>${j}</span><span>${H[j]||"Fermé"}</span></li>`).join("");
+const m=now.getHours()*60+now.getMinutes(),open=td!=="dimanche"&&((m>=540&&m<720)||(m>=810&&m<1110));
+$("#etat").textContent=(open?"Ouvert maintenant":"Fermé actuellement")+" · Bethoncourt";if(!open)$("#dot").classList.add("off");
+// nav + reveal
+addEventListener("scroll",()=>$("#nav").classList.toggle("solid",scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
