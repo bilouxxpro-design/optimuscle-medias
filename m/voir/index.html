@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Maquette de site</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f6f0e7;--fond2:#eadfd1;--ink:#2b211c;--mute:#6b5a4f;--acc:#a34a26;--sur:#fffaf3;--pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.2,.8,.2,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}[hidden]{display:none!important}
+.w{max-width:1320px;margin:auto;padding-inline:var(--pad)}
+h1,h2{font-family:Archivo,sans-serif;font-stretch:108%;font-weight:760;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(38px,5.6vw,80px)}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35}
+.demo .w{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding-block:9px;text-align:center}
+.demo a{font-weight:650;border-bottom:1px solid;padding-block:3px}
+header{position:sticky;top:0;z-index:9;background:var(--bg)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+.logo{font:760 20px/1.1 Archivo,sans-serif;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 28px;background:var(--acc);color:var(--sur);font-weight:650;border-radius:5px;transition:transform .2s var(--ease),filter .2s;text-align:center;line-height:1.15}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}.btn.s{min-height:46px;padding:6px 18px;font-size:16px;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(780px,calc(100svh - 116px))}
+.ht{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,4vw,64px) 56px max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)))}
+h1{font-size:clamp(40px,var(--h1,5.6vw),92px);overflow-wrap:break-word;hyphens:auto}
+h1 span{display:inline-block;animation:up .9s var(--ease) both;animation-delay:calc(var(--i)*.09s)}
+@keyframes up{from{opacity:0;transform:translateY(.5em) rotate(2deg)}}
+.ht>p{color:var(--mute);font-size:clamp(19px,1.7vw,23px);max-width:30ch;margin:24px 0 34px}
+.ou{font-weight:600;margin-bottom:18px}
+.act{display:flex;gap:16px 26px;align-items:center;flex-wrap:wrap}.txt{font-weight:600;border-bottom:2px solid var(--acc);padding:6px 0 3px}
+.ph{position:relative;overflow:hidden;background:var(--fond2);min-height:380px}
+.ph img{position:absolute;inset:0;animation:zo 2.2s var(--ease) both}@keyframes zo{from{transform:scale(1.18)}}
+.vol{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.vol i{background:var(--fond2);transform-origin:top;animation:ov .9s var(--ease) both;animation-delay:calc(var(--i)*70ms + .15s)}@keyframes ov{to{transform:scaleY(0)}}
+.band{background:var(--acc);color:var(--sur);overflow:hidden;white-space:nowrap}
+.band div{display:inline-flex;animation:df 34s linear infinite}.band span{font:700 clamp(20px,2.4vw,32px)/1 Archivo,sans-serif;padding:22px 26px}
+@keyframes df{to{transform:translateX(-50%)}}
+section{padding-block:clamp(76px,10vw,140px)}
+.srv .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,100px);align-items:start}
+.srv ul{list-style:none}.srv li{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}.srv li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.srv li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:700 clamp(24px,3vw,40px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;transition:padding .35s var(--ease),color .25s}
+.srv li a:hover{padding-left:18px;color:var(--acc)}.srv svg{width:26px;flex:none}
+.srv p{color:var(--mute);margin-top:20px;max-width:28ch}
+.duo{padding-block:0}.duo .w{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.duo figure{overflow:hidden;border-radius:6px;height:clamp(260px,42vw,560px)}
+.duo img{transition:transform 1.2s var(--ease)}.duo figure:hover img{transform:scale(1.05)}
+.ct{background:var(--fond2);margin-top:clamp(76px,10vw,140px)}
+.ct .w{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(36px,6vw,100px);align-items:end}
+.tel{display:inline-block;font:760 clamp(32px,5vw,68px)/1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--acc);margin:26px 0 30px;overflow-wrap:anywhere}
+dl div{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}dt{color:var(--mute);font-size:16px}dd{font-weight:600;white-space:pre-line}
+footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:15px;color:var(--mute)}footer .w{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}footer button{text-decoration:underline;padding:6px 0}
+dialog{margin:auto;width:min(520px,calc(100% - 32px));padding:28px;border:0;border-radius:8px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}dialog p{margin:12px 0}
+.vide{min-height:100svh;display:grid;place-content:center;text-align:center;padding:24px;gap:16px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.ht{padding:34px var(--pad) 38px}h1{font-size:clamp(38px,var(--h1m,12vw),72px)}.ph{min-height:0;height:62vw}.srv .w,.ct .w{grid-template-columns:minmax(0,1fr)}.duo .w{grid-template-columns:minmax(0,1fr)}.duo figure{height:64vw}.act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vol{display:none}}
+</style></head><body>
+<main id="app"></main>
+<script src="metiers.js"></script>
+<script>
+{
+// Celui qui propose la maquette. Fixé ici, jamais lu dans le lien.
+const MOI={qui:"CIVILAB",tel:"07 45 41 84 99"};
+const e=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const intl=t=>{const d=String(t).replace(/[^\d+]/g,"");return d.startsWith("+")?d:"+33"+d.replace(/^0/,"")};
+const ph=(m,i)=>window.PHOTOS?window.PHOTOS[i-1]:`photos/${m}-${i}.webp`;
+const fl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function rendre(){
+  const F=window.FINAL,o=F||LIEN.lit(location.hash.slice(1)),app=document.getElementById("app");
+  if(!o){app.innerHTML='<div class="vide"><h2>Lien incomplet</h2><p>Redemandez le lien de votre maquette.</p></div>';return}
+  const m=METIERS[o.metier],p=PALETTES[o.pal],r=document.documentElement;
+  for(const k of["bg","fond2","ink","mute","acc","sur"])r.style.setProperty("--"+k,p[k]);
+  const mot=Math.max(...o.nom.split(/\s+/).map(x=>x.length)),n=o.nom.length;
+  r.style.setProperty("--h1",Math.min(6.4,46/Math.max(mot,n/3))+"vw");r.style.setProperty("--h1m",Math.min(14.5,132/Math.max(mot,n/3))+"vw");
+  document.title=o.nom+(o.ville?" · "+o.ville:"");
+  const S=o.services.split("|").map(x=>x.trim()).filter(Boolean).slice(0,8);
+  const lien=o.tel?"tel:"+intl(o.tel):"#contact",li=[["Adresse",o.adresse],["Horaires",o.horaires],["E-mail",o.email]].filter(x=>x[1]);
+  const plan="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([o.nom,o.adresse,o.ville].filter(Boolean).join(", "));
+  const sms="sms:"+intl(MOI.tel)+"?&body="+encodeURIComponent("Bonjour, j'ai vu la maquette pour "+o.nom+". Elle m'intéresse.");
+  app.innerHTML=`${F?"":`<div class="demo"><div class="w"><span>Maquette préparée par ${MOI.qui}. Ce n'est pas le site officiel : textes et photos sont des exemples.</span><a href="${e(sms)}">Elle me plaît : ${MOI.tel}</a></div></div>`}
+  <header><div class="w"><a class="logo" href="#haut">${e(o.nom)}</a><a class="btn s" href="${e(lien)}">${o.tel?"Appeler":"Contact"}</a></div></header>
+  <div class="hero" id="haut"><div class="ht"><div class="ou">${e(m.titre)}${o.ville?" à "+e(o.ville):""}</div>
+    <h1>${o.nom.split(/\s+/).map((x,i)=>`<span style="--i:${i}">${e(x)}</span>`).join(" ")}</h1><p>${e(o.accroche)}</p>
+    <div class="act"><a class="btn" href="${e(lien)}">${e(m.bouton)}</a><a class="txt" href="#services">Voir ce qu'on fait</a></div></div>
+    <div class="ph"><img src="${ph(o.metier,1)}" alt=""><div class="vol">${[0,1,2,3,4,5].map(i=>`<i style="--i:${i}"></i>`).join("")}</div></div></div>
+  <div class="band" aria-hidden="true"><div>${Array(4).fill(S.map(x=>`<span>${e(x)}</span>`).join("")).map(x=>x+x).join("")}</div></div>
+  <section class="srv" id="services"><div class="w"><div><h2>Ce qu'on fait</h2><p>Une question ? Le plus simple est de nous appeler.</p></div>
+    <ul>${S.map(x=>`<li><a href="${e(lien)}">${e(x)}${fl}</a></li>`).join("")}</ul></div></section>
+  <section class="duo"><div class="w"><figure><img src="${ph(o.metier,2)}" alt="" loading="lazy"></figure><figure><img src="${ph(o.metier,3)}" alt="" loading="lazy"></figure></div></section>
+  <section class="ct" id="contact"><div class="w"><div><h2>On vous attend</h2>${o.tel?`<a class="tel" href="${e(lien)}">${e(o.tel)}</a>`:`<p class="tel">${F?"":"Votre numéro ici"}</p>`}<div><a class="btn" target="_blank" rel="noopener" href="${e(plan)}">Voir l'itinéraire</a></div></div>
+    <dl>${li.map(x=>`<div><dt>${x[0]}</dt><dd>${e(x[1])}</dd></div>`).join("")}</dl></div></section>
+  <footer><div class="w"><span>${e(o.nom)}${o.ville?", "+e(o.ville):""}</span>${F?'<button type="button" id="ml">Mentions légales</button>':""}</div></footer>
+  ${F?`<dialog id="dl"><h2 style="font-size:30px">Mentions légales</h2><p>Éditeur : ${e(o.nom)}${o.siret?", SIRET "+e(o.siret):""}<br>${e(o.adresse)}<br>${e(o.tel)}</p><p>Responsable de la publication : ${e(o.responsable||"à compléter")}</p><p>Hébergeur : ${e(o.hebergeur||"à compléter")}</p><form method="dialog"><button class="btn s">Fermer</button></form></dialog>`:""}`;
+  if(F)document.getElementById("ml").onclick=()=>document.getElementById("dl").showModal();
+}
+rendre();
+let der=location.hash;
+// Les ancres du menu ne doivent pas effacer les infos du lien.
+document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}});
+addEventListener("hashchange",()=>{if(location.hash!==der){der=location.hash;rendre()}});
+}
+</script></body></html>
