@@ -164,7 +164,7 @@ function fiche(){const c=cur,p=prix(c),q=encodeURIComponent([c.nom,c.ville].join
   $("fin").onclick=final;if($("sup"))$("sup").onclick=()=>{const g=D.c[cur.id];delete D.c[cur.id];garde();aller("su");toast("Retiré du suivi.",[["Annuler",()=>{D.c[g.id]=g;garde();voirSuivi()}],["OK"]])}}
 const sauve=()=>{cur.st=cur.st||"prep";const{km,...x}=cur;D.c[cur.id]=x;garde();if($("c-st"))$("c-st").value=cur.st};
 function statut(s){cur.st=s;if(s==="envoye"||s==="relance")cur.date=jour();sauve();toast(`${cur.nom} : ${ST[s].toLowerCase()}.`)}
-function apercu(){const f=document.createElement("iframe");f.title="Aperçu du site";f.src="voir/index.html#"+LIEN.code(cur);$("cad").replaceChildren(f)}
+function apercu(){const f=document.createElement("iframe");f.title="Aperçu du site";f.src="voir/index.html?v=2#"+LIEN.code(cur);$("cad").replaceChildren(f)}
 const copier=(t,m)=>navigator.clipboard?.writeText(t).then(()=>toast(m),()=>toast("Copie refusée par le navigateur."))??toast("Copie impossible ici.");
 function envoi(){const c=cur;if(!perso)$("tx").value=texte(c,mode);const t=$("tx").value,T=encodeURIComponent(t),b=[],mail=/^[^\s@]+@[^\s@]+\.\w+$/.test(c.email||""),nt=tel(c.tel);
   if(mode!=="mail"&&nt){if(mob(nt))b.push(["Ouvrir le SMS",`sms:+${intl(nt)}?&body=${T}`],["Ouvrir WhatsApp",`https://wa.me/${intl(nt)}?text=${T}`]);else b.push(["Appeler (numéro fixe)",`tel:+${intl(nt)}`])}
