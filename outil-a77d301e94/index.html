@@ -52,7 +52,7 @@ ul.l{list-style:none;padding:0 0 60px}.l li{display:grid;grid-template-columns:m
 <div class="act"><button class="b" id="exp">Enregistrer mes données</button><label class="b" style="cursor:pointer">Charger un fichier<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0"></label></div>
 <h3>D'où viennent les informations</h3><p class="mu">Registre officiel des entreprises (recherche-entreprises.api.gouv.fr) et OpenStreetMap, © les contributeurs OpenStreetMap, licence ODbL, via Opendatasoft. Les entreprises qui refusent la prospection sont retirées.</p></div></div>
 </main><div id="to" role="status" hidden></div>
-<script src="voir/metiers.js"></script>
+<script src="voir/metiers.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),e=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -173,10 +173,10 @@ function envoi(){const c=cur;if(!perso)$("tx").value=texte(c,mode);const t=$("tx
   $("cm").onclick=()=>copier(t,"Message copié.");
   $("en").querySelectorAll("[data-env]").forEach(a=>a.onclick=()=>{const s=mode==="relance"?"relance":"envoye";sauve();toast("Tu as bien envoyé le message ?",[["Oui",()=>statut(s)],["Non"]])})}
 async function final(){const c=cur;try{const lire=async(u,b)=>{const r=await fetch(u);if(!r.ok)throw 0;return b?new Promise(async k=>{const f=new FileReader;f.onload=()=>k(f.result);f.readAsDataURL(await r.blob())}):r.text()};
-  $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html");const M=await lire("voir/metiers.js"),P={},fam=METIERS[c.metier].fam;
-  await Promise.all([...IMAGES(c.metier).map(async k=>{P[k]=await lire(`voir/photos/${c.metier}-${k}.webp`,1)}),...POLICES[fam].map(async f=>{const u=await lire(`voir/fonts/${f}.woff2`,1);h=h.replace(`fonts/${f}.woff2`,()=>u)})]);
+  $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html?v=2");const M=await lire("voir/metiers.js?v=2"),P={},fam=METIERS[c.metier].fam;
+  await Promise.all([...IMAGES(c.metier).map(async k=>{P[k]=await lire(`voir/photos/${c.metier}-${k}.webp?v=2`,1)}),...POLICES[fam].map(async f=>{const u=await lire(`voir/fonts/${f}.woff2`,1);h=h.replace(`fonts/${f}.woff2`,()=>u)})]);
   const F={};for(const k of LIEN.champs)F[k]=c[k]||"";const j=x=>JSON.stringify(x).replace(/</g,"\\u003c");
-  h=h.replace('<script src="metiers.js"><\/script>',()=>`<script>${M}\nwindow.PHOTOS=${j(P)};\n/* Infos du site : complète responsable et hebergeur avant la mise en ligne */\nwindow.FINAL=${j({...F,siret:c.siret||"",responsable:"",hebergeur:""})};<\/script>`).replace(/<meta name="robots"[^>]*>/,"").replace("<title>Maquette de site",()=>"<title>"+e(c.nom));
+  h=h.replace('<script src="metiers.js?v=2"><\/script>',()=>`<script>${M}\nwindow.PHOTOS=${j(P)};\n/* Infos du site : complète responsable et hebergeur avant la mise en ligne */\nwindow.FINAL=${j({...F,siret:c.siret||"",responsable:"",hebergeur:""})};<\/script>`).replace(/<meta name="robots"[^>]*>/,"").replace("<title>Maquette de site",()=>"<title>"+e(c.nom));
   sauver(new Blob([h],{type:"text/html"}),"site-"+(norm(c.nom)||"commerce")+".html");$("finm").textContent="Fichier téléchargé. Avant la mise en ligne : vraies photos, responsable et hébergeur dans les mentions légales."
  }catch(x){$("finm").textContent="Le téléchargement marche seulement quand l'outil est en ligne. Demande-moi le site final en attendant."}}
 function sauver(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
