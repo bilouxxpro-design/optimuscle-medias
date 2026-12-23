@@ -136,7 +136,10 @@ function texte(c,k){const s=D.r.sig,u=lien(c);
   if(k==="mail")return`Bonjour,\n\nJe n'ai pas trouvé de site internet pour ${c.nom}, alors j'ai préparé un aperçu de ce que ça pourrait donner :\n${u}\n\nLe regarder est gratuit et ne vous engage à rien. S'il vous plaît, je le termine avec vos photos, vos horaires et vos prestations.\n\nEst-ce que ça vous intéresse ?\n\n${s}\n\nSi vous préférez ne plus recevoir de message de ma part, répondez simplement « non merci ».`;
   return`Bonjour, c'est ${s}. J'ai préparé un aperçu de site pour ${c.nom} : ${u}\nEst-ce que ça vous intéresse ?`}
 let anc="ch",mode="",perso=false;
-function ouvrir(id){const c0=R.find(c=>c.id===id),s=(c0&&suivi(c0))||D.c[id];cur=s?{...c0,...s}:{...c0};if(!cur.metier)cur.metier=$("metier").value;const m=METIERS[cur.metier];cur.pal=cur.pal||m.pal;cur.accroche=cur.accroche||m.accroche;cur.services=cur.services||m.services.join("|");cur.prix=cur.prix||prix(cur).t;perso=false;
+function ouvrir(id){const c0=R.find(c=>c.id===id),s=(c0&&suivi(c0))||D.c[id];cur=s?{...c0,...s}:{...c0};if(!cur.metier)cur.metier=$("metier").value;const m=METIERS[cur.metier];
+  // fiches enregistrées avant les nouveaux designs : on reprend les couleurs et prestations du métier si elles n'avaient pas été changées
+  if(!cur.d2){if(["terre","rose","foret","nuit"].includes(cur.pal))cur.pal="";if(["Soin du visage|Épilation|Manucure|Modelage|Maquillage","Sur place|À emporter|Menu du jour|Repas de groupe","Burgers|Menus|Sur place|À emporter","Bœuf|Volaille|Charcuterie|Plateaux sur commande","Bouquets|Mariage|Deuil|Plantes","Dépannage|Salle de bain|Chauffage|Chauffe-eau","Peinture intérieure|Façade|Papier peint|Enduits","Portes et fenêtres|Escaliers|Meubles sur mesure|Terrasses","Toiture|Réparation de fuite|Gouttières|Nettoyage","Murs|Dalles|Extension|Rénovation"].includes(cur.services))cur.services="";cur.d2=true}
+  cur.pal=cur.pal||m.pal;cur.accroche=cur.accroche||m.accroche;cur.services=cur.services||m.services.join("|");cur.prix=cur.prix||prix(cur).t;perso=false;
   mode=cur.st==="envoye"||cur.st==="relance"?"relance":!cur.tel&&cur.email?"mail":"sms";fiche();aller("fiche")}
 function fiche(){const c=cur,p=prix(c),q=encodeURIComponent([c.nom,c.ville].join(" "));
   const inp=(k,n,t="",cl="")=>`<label class="${cl}">${n}<input id="c-${k}" data-k="${k}" type="${t||"text"}" value="${e(k==="services"?c[k].split("|").join(", "):c[k]||"")}"></label>`;
@@ -170,8 +173,8 @@ function envoi(){const c=cur;if(!perso)$("tx").value=texte(c,mode);const t=$("tx
   $("cm").onclick=()=>copier(t,"Message copié.");
   $("en").querySelectorAll("[data-env]").forEach(a=>a.onclick=()=>{const s=mode==="relance"?"relance":"envoye";sauve();toast("Tu as bien envoyé le message ?",[["Oui",()=>statut(s)],["Non"]])})}
 async function final(){const c=cur;try{const lire=async(u,b)=>{const r=await fetch(u);if(!r.ok)throw 0;return b?new Promise(async k=>{const f=new FileReader;f.onload=()=>k(f.result);f.readAsDataURL(await r.blob())}):r.text()};
-  $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html");const M=await lire("voir/metiers.js"),P=await Promise.all([1,2,3].map(i=>lire(`voir/photos/${c.metier}-${i}.webp`,1)));
-  for(const f of["archivo","inter-tight"]){const u=await lire(`voir/fonts/${f}.woff2`,1);h=h.replace(`fonts/${f}.woff2`,()=>u)}
+  $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html");const M=await lire("voir/metiers.js"),P={},fam=METIERS[c.metier].fam;
+  await Promise.all([...IMAGES(c.metier).map(async k=>{P[k]=await lire(`voir/photos/${c.metier}-${k}.webp`,1)}),...POLICES[fam].map(async f=>{const u=await lire(`voir/fonts/${f}.woff2`,1);h=h.replace(`fonts/${f}.woff2`,()=>u)})]);
   const F={};for(const k of LIEN.champs)F[k]=c[k]||"";const j=x=>JSON.stringify(x).replace(/</g,"\\u003c");
   h=h.replace('<script src="metiers.js"><\/script>',()=>`<script>${M}\nwindow.PHOTOS=${j(P)};\n/* Infos du site : complète responsable et hebergeur avant la mise en ligne */\nwindow.FINAL=${j({...F,siret:c.siret||"",responsable:"",hebergeur:""})};<\/script>`).replace(/<meta name="robots"[^>]*>/,"").replace("<title>Maquette de site",()=>"<title>"+e(c.nom));
   sauver(new Blob([h],{type:"text/html"}),"site-"+(norm(c.nom)||"commerce")+".html");$("finm").textContent="Fichier téléchargé. Avant la mise en ligne : vraies photos, responsable et hébergeur dans les mentions légales."
