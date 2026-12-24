@@ -150,4 +150,7 @@ const srv=http.createServer(async(q,r)=>{const dit=(s,o,h={})=>{let b=JSON.strin
     if(!f)throw new Err("Introuvable.",404);dit(200,await f())
   }catch(e){if(!(e instanceof Err))console.error(q.url,e.message);if(!r.headersSent)dit(e instanceof Err?e.s:500,{erreur:e instanceof Err?e.message:"Le serveur a eu un souci. Réessaie."})}});
 srv.requestTimeout=120000;srv.listen(PORT,()=>console.log("pret",PORT));
-if(!TEST)index().then(i=>console.log("index",i.v,i.g.length),e=>console.error("index",e.message));
+// contrôle au démarrage (facultatif) : CONTROLE="47.51,6.8,4,bakery" écrit dans le journal ce que la vérification trouve
+async function controle(){const[lat,lon,km,t]=process.env.CONTROLE.split(","),d=Date.now(),B=(await lieux({lat,lon,km})).filter(x=>x.t===t).slice(0,48),N={};console.log("controle",B.length,Date.now()-d,"ms");
+  for(let i=0;i<B.length;i+=8){const p=B.slice(i,i+8),r=await verifier(p.map(x=>({nom:x.n,ville:x.v,tel:x.p,site:x.w,email:x.m})));r.forEach((x,j)=>{N[x.etat]=(N[x.etat]||0)+1;console.log("controle",x.etat,"|",p[j].n,"|",p[j].w||"-","|",x.site||"",x.par||"")})}console.log("controle fini",JSON.stringify(N),Date.now()-d,"ms",Math.round(process.memoryUsage().rss/1e6),"Mo")}
+if(!TEST)index().then(i=>{console.log("index",i.v,i.g.length);return process.env.CONTROLE&&controle()}).catch(e=>console.error("index",e.message));
