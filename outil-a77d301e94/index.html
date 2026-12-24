@@ -37,20 +37,27 @@ ul.l{list-style:none;padding:0 0 60px}.l li{display:grid;grid-template-columns:m
 #to{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--sur);padding:12px 18px;border-radius:6px;z-index:9;display:flex;gap:14px;align-items:center;flex-wrap:wrap;width:max-content;max-width:calc(100% - 32px)}#to button{background:var(--sur);color:var(--ink);border:0;border-radius:4px;min-height:44px;padding:6px 14px;font-weight:650}
 .pg{max-width:680px;padding-block:32px 80px}.pg h2{font-size:30px;margin-bottom:16px}.pg h3{margin:32px 0 10px}.pg label{margin-bottom:14px}
 @media(max-width:860px){#fs{grid-template-columns:1fr 1fr}#fs .b{grid-column:1/-1}#fs>label:nth-child(-n+2){grid-column:1/-1}#fs>label:nth-child(3){grid-column:1/-1}.l li{grid-template-columns:minmax(0,1fr) auto}.l li>:first-child{grid-column:1/-1}.l li>:nth-child(2){grid-column:1/-1}#fi{grid-template-columns:minmax(0,1fr)}.vue{position:static}nav button{padding:8px 10px}.cad{height:600px}}
+.porte{position:fixed;inset:0;z-index:20;background:var(--sable);display:grid;place-items:center;padding:20px;overflow:auto}.porte form{width:min(440px,100%);display:grid;gap:16px}.porte h1{font-size:36px}
+.trouve{list-style:none;padding:0;margin:0}.trouve li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.trouve span{color:var(--mute)}.err{color:#9c1f12;font-weight:600}.ok{color:#3d5a2a;font-weight:600}
+.bl{background:var(--sable);border-radius:6px;padding:20px;margin-bottom:16px}.bl h3{margin:0 0 8px}.bl ol{padding-left:20px;margin:8px 0 14px}.bl li{margin-bottom:6px}
 </style></head><body>
+<div class="porte" id="porte" hidden><form id="pf"><h1 id="pt"></h1><p id="pe"></p><input type="text" autocomplete="username" value="outil" hidden><label>Mot de passe<input id="pm" type="password" required minlength="10"></label><button class="b p" id="pb"></button><p class="err" id="px" role="alert"></p></form></div>
 <header><div class="w"><b>Mon outil de prospection</b><nav><button data-v="ch">Chercher</button><button data-v="su">Suivi</button><button data-v="re">Réglages</button></nav></div></header>
 <main>
 <div id="ch"><div class="top"><div class="w"><h1>Trouver des commerces sans site</h1>
 <form id="fs"><label>Ville ou code postal<input id="ville" value="Montbéliard" required autocomplete="off"></label><label>Métier<select id="metier"></select></label><label>Autour de<select id="rayon"><option value="3">3 km</option><option value="8" selected>8 km</option><option value="15">15 km</option><option value="30">30 km</option></select></label><button class="b p" id="go">Chercher</button></form></div></div>
-<div class="w"><p id="et" class="msg" role="status">Choisis une ville et un métier. La recherche est gratuite et utilise les annuaires publics.</p>
+<div class="w"><p id="et" class="msg" role="status">Choisis une ville et un métier. L'outil trouve les commerces, regarde s'ils ont un site et remplit leurs infos.</p>
 <div class="bar" id="fb" hidden><h2 id="nb"></h2><div class="ck"><label><input type="checkbox" id="ftel">Avec téléphone ou e-mail</label><label><input type="checkbox" id="fsite">Montrer ceux qui ont un site</label><label><input type="checkbox" id="fdeja">Montrer les déjà contactés</label></div></div><ul class="l" id="li"></ul></div></div>
 <div id="fiche" class="w" hidden></div>
 <div id="su" class="w" hidden><div class="bar"><h2 id="snb"></h2><div class="ck"><label>Voir&nbsp;<select id="fst" style="width:auto;margin:0"></select></label></div></div><ul class="l" id="sl"></ul></div>
 <div id="re" class="w" hidden><div class="pg"><h2>Réglages</h2>
-<label>Ta signature<input id="r-sig"></label><label>Ton adresse Gmail d'envoi<input id="r-gmail" type="email"></label><label>Prix de base d'un site (€)<input id="r-prix" type="number" min="0" step="10"></label><label>Supplément pour l'assistant (€)<input id="r-assist" type="number" min="0" step="10"></label><label>Adresse des maquettes en ligne<input id="r-base" type="url"></label>
-<h3>Tes données</h3><p class="mu">Tout est enregistré dans ce navigateur seulement. Pour passer du Mac au téléphone, enregistre le fichier puis charge-le sur l'autre appareil.</p>
+<form class="bl" id="bg"><h3>Envoyer les mails</h3><p id="bge"></p><div id="bgf"><ol><li>Connecte-toi à la boîte Gmail qui doit envoyer.</li><li>Ouvre <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">Mots de passe des applications</a>. Google demande que la validation en deux étapes soit activée.</li><li>Écris « outil », clique sur Créer, puis colle ici les 16 lettres.</li></ol><div class="g2"><label>Adresse Gmail<input id="g-m" type="email" autocomplete="off"></label><label>Les 16 lettres<input id="g-p" type="password" autocomplete="off"></label><label class="g1">Nom affiché au commerçant<input id="g-n" placeholder="Bilal, CIVILAB"></label></div></div><div class="act"><button class="b p">Brancher Gmail</button><button class="b" type="button" data-off="gmail">Débrancher</button></div><p class="err" role="alert"></p></form>
+<form class="bl" id="bs"><h3>Envoyer les SMS depuis ton numéro (Android)</h3><p id="bse"></p><div id="bsf"><ol><li>Sur ton téléphone Android, installe <a href="https://docs.sms-gate.app/installation/" target="_blank" rel="noopener">SMS Gateway for Android</a>.</li><li>Ouvre-la, active « Cloud server » et appuie sur le bouton pour la démarrer.</li><li>Recopie ici l'identifiant et le mot de passe qu'elle affiche.</li></ol><div class="g2"><label>Identifiant<input id="s-i" autocomplete="off"></label><label>Mot de passe<input id="s-p" type="password" autocomplete="off"></label></div></div><div class="act"><button class="b p">Brancher mon téléphone</button><button class="b" type="button" data-off="sms">Débrancher</button></div><p class="err" role="alert"></p></form>
+<form class="bl" id="bo"><h3>Horaires Google (facultatif)</h3><p id="boe"></p><div id="bof"><label>Clé Google Places<input id="o-k" type="password" autocomplete="off"></label></div><div class="act"><button class="b p">Brancher Google</button><button class="b" type="button" data-off="google">Débrancher</button></div><p class="err" role="alert"></p></form>
+<label>Ta signature<input id="r-sig"></label><label>Prix de base d'un site (€)<input id="r-prix" type="number" min="0" step="10"></label><label>Supplément pour l'assistant (€)<input id="r-assist" type="number" min="0" step="10"></label><label>Adresse des maquettes en ligne<input id="r-base" type="url"></label>
+<h3>Tes données</h3><p class="mu">Ton suivi est enregistré dans ce navigateur seulement. Pour passer du Mac au téléphone, enregistre le fichier puis charge-le sur l'autre appareil.</p>
 <div class="act"><button class="b" id="exp">Enregistrer mes données</button><label class="b" style="cursor:pointer">Charger un fichier<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0"></label></div>
-<h3>D'où viennent les informations</h3><p class="mu">Registre officiel des entreprises (recherche-entreprises.api.gouv.fr) et OpenStreetMap, © les contributeurs OpenStreetMap, licence ODbL, via Opendatasoft. Les entreprises qui refusent la prospection sont retirées.</p></div></div>
+<h3>D'où viennent les informations</h3><p class="mu">Registre officiel des entreprises (recherche-entreprises.api.gouv.fr) ; OpenStreetMap, © les contributeurs OpenStreetMap, licence ODbL, via Opendatasoft ; Overture Maps Foundation, overturemaps.org. Les entreprises qui refusent la prospection sont retirées.</p></div></div>
 </main><div id="to" role="status" hidden></div>
 <script src="voir/metiers.js?v=2"></script>
 <script>
@@ -66,12 +73,34 @@ function toast(t,b){clearTimeout(timer);const z=$("to");z.innerHTML=`<span>${e(t
 const jour=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const depuis=d=>{const[a,b,c]=d.split("-").map(Number);return Math.round((new Date(jour()+"T12:00")-new Date(a,b-1,c,12))/864e5)};
 
+/* ---------- serveur : infos, vérification des sites, envois ---------- */
+let S={};
+async function api(p,b,d=90000){let q;try{q=await fetch("/api-outil"+p,b===undefined?{cache:"no-store"}:{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b),signal:AbortSignal.timeout(d)})}catch(x){throw Error("Le serveur ne répond pas. Vérifie ta connexion.")}
+  const j=await q.json().catch(()=>({}));if(q.status===401){S.connecte=false;porte()}if(!q.ok)throw Error(j.erreur||"Le serveur ne répond pas.");return j}
+const cleI=new URLSearchParams(location.hash.slice(1)).get("cle")||"";
+function porte(){const n=S.neuf;$("porte").hidden=false;$("pt").textContent=n?"Choisis ton mot de passe":"Mon outil";$("pe").textContent=n?(cleI?"Il protège tes envois. 10 caractères minimum.":"Ouvre d'abord le lien d'installation que Claude t'a donné."):"Entre ton mot de passe.";$("pb").textContent=n?"Enregistrer":"Entrer";$("pm").autocomplete=n?"new-password":"current-password";$("pm").focus()}
+$("pf").onsubmit=async ev=>{ev.preventDefault();$("px").textContent="";$("pb").disabled=true;try{S=await api(S.neuf?"/debut":"/entrer",{mdp:$("pm").value,cle:cleI});$("pm").value="";$("porte").hidden=true;history.replaceState(null,"",location.pathname);reglages()}catch(x){$("px").textContent=x.message}finally{$("pb").disabled=false}};
+
 /* ---------- textes ---------- */
 const norm=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b(sarl|sas|sasu|eurl|ei|ets|entreprise|monsieur|madame|le|la|les|l|du|de|des|et)\b/g," ").replace(/[^a-z0-9]/g,"");
 const beau=t=>{t=String(t||"").trim();if(t!==t.toUpperCase())return t;return t.toLowerCase().replace(/(^|[\s'’\-.&(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Sarl|Sas|Sasu|Eurl)\b/g,x=>x.toUpperCase()).replace(/ (De|Du|Des|La|Le|Les|Et|A|Au|Aux|En|Sur|Lès)(?= )/g,x=>x.toLowerCase())};
 const tel=t=>{let d=String(t||"").split(/[;,/]/)[0].replace(/\(0\)/,"").replace(/[^\d+]/g,"").replace(/^(\+|00)33/,"0");return /^0\d{9}$/.test(d)?d.replace(/(\d\d)(?=\d)/g,"$1 "):""};
 const intl=t=>"33"+t.replace(/\D/g,"").slice(1),mob=t=>/^0[67]/.test(t);
 const dist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+
+const JR={Mo:"Lun",Tu:"Mar",We:"Mer",Th:"Jeu",Fr:"Ven",Sa:"Sam",Su:"Dim"};
+/* « Mo-Sa 06:30-19:00 » devient « Lun-Sam 6h30-19h » ; si c'est trop compliqué, on ne met rien plutôt qu'une erreur */
+function hor(t){const o=[];for(let x of String(t||"").replace(/,\s*(?=(Mo|Tu|We|Th|Fr|Sa|Su)\b[^;]*\d\d:)/g,";").split(";")){x=x.trim();if(!x||/^(PH|SH)\b/.test(x))continue;const m=/^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su|PH))*)\s+(off|closed|\d\d?:\d\d\s*-\s*\d\d:\d\d(?:\s*,\s*\d\d?:\d\d\s*-\s*\d\d:\d\d)*)$/.exec(x);if(!m)return"";
+  const j=m[1].replace(/\s*,\s*PH/,"").replace(/\s/g,"").replace(/[A-Z][a-z]/g,d=>JR[d]||d).replace(/,/g,", ");o.push(j+" "+(/off|closed/.test(m[2])?"fermé":m[2].replace(/\s/g,"").split(",").map(heures).join(" et ")))}return o.join(" ; ")}
+const heures=h=>h.replace(/0?(\d{1,2}):(\d\d)/g,(a,b,c)=>b+"h"+(c==="00"?"":c));
+/* sept lignes de Google regroupées par jours identiques */
+function horG(L){if(!Array.isArray(L)||L.length!==7)return"";const x=L.map(l=>{const i=l.indexOf(":");return[l.slice(0,3).replace(/^./,a=>a.toUpperCase()),l.slice(i+1).trim().replace(/[\u2009\u202f\u00a0 ]*[–-][\u2009\u202f\u00a0 ]*/g,"-").replace(/,\s*/g," et ").replace(/Fermé/i,"fermé")]}),o=[];
+  for(const[j,h]of x){const d=o.at(-1);if(d&&d[2]===h)d[1]=j;else o.push([j,j,h])}return o.map(([a,b,h])=>(a===b?a:a+"-"+b)+" "+heures(h)).join(" ; ")}
+const RES=/(^|\.)(facebook|instagram|tiktok|linkedin|planity|treatwell|pagesjaunes|tripadvisor|ubereats|deliveroo|google|linktr|kiute|balinea|business\.site|thefork|lafourchette)\.(com|fr|ee|site)$/i;
+const hote=u=>{try{return new URL(/^https?:/i.test(u)?u:"https://"+u).hostname}catch(x){return""}},vraiSite=u=>u&&hote(u)&&!RES.test(hote(u))?u:"",urlsure=u=>/^https?:\/\//i.test(u||"")?u:"";
+const mel=m=>/^[^\s@;<>]+@[^\s@;<>]+\.\w+$/.test(m||"")?m.toLowerCase():"";
+/* quel type Overture correspond à quel métier */
+const OV={coiffeur:/hair|barber/,beaute:/beauty_salon|nail_salon|skin_care|^spa|day_spa|esthetic|waxing|eyelash|massage/,restaurant:/^(?!.*(fast_food|pizza|kebab|burger|sandwich)).*(restaurant|brasserie|bistro|steakhouse|creperie)/,snack:/fast_food|pizza|kebab|burger|sandwich|food_truck|taco/,boulangerie:/baker|patisser|pastry/,boucher:/butcher|delicatessen/,cafe:/^(bar|pub|bar_tabac|cafe|coffee_shop|wine_bar|tea_room)$/,fleuriste:/florist|flower/,garage:/automotive_repair|automotive_service|tire_|auto_body|auto_glass|auto_electric/,electricien:/^electrician/,plombier:/plumb|hvac/,peintre:/^paint(ing|er)/,carreleur:/tiling|flooring_contractor/,menuisier:/carpenter|cabinet_maker|windows_install|door_/,couvreur:/roof|gutter/,macon:/mason|concrete/,paysagiste:/landscap|gardener|tree_service/};
 
 /* ---------- recherche ---------- */
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -86,15 +115,15 @@ async function sirene(l,m,km,dit){let o=[],p=1,max=1,tot=0;do{const j=await json
 async function chercher(ev){ev.preventDefault();const mk=$("metier").value,m=METIERS[mk],km=+$("rayon").value,et=$("et"),go=$("go");go.disabled=true;$("li").innerHTML="";$("fb").hidden=true;et.hidden=false;et.textContent="Je cherche la ville…";
   try{const l=await lieu($("ville").value.trim());if(!l){et.textContent="Ville introuvable. Vérifie l'orthographe ou essaie le code postal.";return}
     et.textContent="Je lis les annuaires…";
-    const[a,b]=await Promise.allSettled([osm(l,m,km),sirene(l,m,km,(p,n)=>et.textContent=`Registre des entreprises : page ${p} sur ${n}…`)]);
+    const[a,b,o]=await Promise.allSettled([osm(l,m,km),sirene(l,m,km,(p,n)=>et.textContent=`Registre des entreprises : page ${p} sur ${n}…`),api("/lieux",{lat:l.lat,lon:l.lon,km}).then(x=>(et.textContent="Je réunis les informations…",x))]);
     if(a.status==="rejected"&&b.status==="rejected"){et.textContent="Les annuaires ne répondent pas. Vérifie ta connexion et réessaie dans une minute.";return}
-    const x=fusion(a.value||[],b.value?.o||[],l,mk);R=x.liste;
-    const av=[];if(a.status==="rejected")av.push("L'annuaire des téléphones ne répond pas : relance plus tard pour avoir les numéros.");if(b.status==="rejected")av.push("Le registre officiel ne répond pas : l'activité des commerces n'est pas vérifiée.");
+    const x=fusion(a.value||[],b.value?.o||[],l,mk,o.value||[],km);R=x.liste;
+    const av=[];if(o.status==="rejected")av.push("Les infos en plus (téléphone, site, adresse) n'ont pas pu être lues : relance dans une minute.");if(a.status==="rejected")av.push("L'annuaire des téléphones ne répond pas : relance plus tard pour avoir les numéros.");if(b.status==="rejected")av.push("Le registre officiel ne répond pas : l'activité des commerces n'est pas vérifiée.");
     if(b.value&&b.value.tot>400)av.push("Beaucoup de résultats : réduis la distance pour tout voir.");
     if(x.refus)av.push(`${x.refus} entreprise${x.refus>1?"s":""} retirée${x.refus>1?"s":""} : elles refusent la prospection.`);
-    et.textContent=av.join(" ");et.hidden=!av.length;$("fb").hidden=false;liste()
+    et.textContent=av.join(" ");et.hidden=!av.length;$("fb").hidden=false;liste();controle()
   }catch(x){et.textContent="La recherche a échoué. Vérifie ta connexion et réessaie."}finally{go.disabled=false}}
-function fusion(O,S,l,mk){const m=METIERS[mk],L=[],V={[norm(l.nom)]:l.nom},parS={},non=new Set,nonN=[];let refus=0;for(const o of O)if(o.meta_name_com)V[norm(o.meta_name_com)]=o.meta_name_com;const vil=t=>V[norm(t)]||beau(t);
+function fusion(O,S,l,mk,W=[],km=99){const m=METIERS[mk],L=[],V={[norm(l.nom)]:l.nom},parS={},non=new Set,nonN=[];let refus=0;for(const o of O)if(o.meta_name_com)V[norm(o.meta_name_com)]=o.meta_name_com;const vil=t=>V[norm(t)]||beau(t);
   for(const s of S){if(s.etat_administratif!=="A")continue;for(const t of s.matching_etablissements||[]){if(t.etat_administratif!=="A"||!m.naf.includes(t.activite_principale))continue;
     const par=(s.nom_complet.match(/\(([^()]+)\)\s*$/)||[])[1],ens=t.liste_enseignes?.[0]||t.nom_commercial||par||s.nom_raison_sociale||s.nom_complet;
     if(s.opposition_diffusion_commerciale||s.statut_diffusion!=="O"||t.statut_diffusion_etablissement!=="O"){refus++;non.add(t.siret);nonN.push([norm(ens),+t.latitude,+t.longitude]);continue}
@@ -105,9 +134,28 @@ function fusion(O,S,l,mk){const m=METIERS[mk],L=[],V={[norm(l.nom)]:l.nom},parS=
     const sir=(o.siret||"").replace(/\D/g,"").slice(0,14);if(non.has(sir)||nonN.some(x=>pres(...x)))continue;
     let c=parS[sir]||L.find(c=>c.reg&&!c.osm&&pres(norm(c.nom),c.lat,c.lon));
     if(!c){c={id:"osm-"+o.meta_osm_id,siret:sir,metier:mk,nom:o.name,ville:o.meta_name_com,adresse:"",lat:la,lon:lo};L.push(c)}
-    c.osm=1;c.nom=o.name;c.tel=tel(o.phone)||c.tel;c.email=/^[^\s@;]+@[^\s@;]+\.\w+$/.test(o.email||"")?o.email:c.email;c.site=o.website||"";c.facebook=/^https:\/\//.test(o.facebook||"")?o.facebook:"";c.reseau=o.brand||"";c.maj=o.meta_last_update}
+    c.osm=1;c.nom=o.name;c.tel=tel(o.phone)||c.tel;c.email=mel(o.email)||c.email;c.site=vraiSite(o.website);c.horaires=hor(o.opening_hours);c.facebook=urlsure(o.facebook)||(c.site?"":urlsure(o.website));c.reseau=o.brand||"";c.maj=o.meta_last_update}
+  // Overture : complète les commerces connus (même nom à côté, ou même métier à la même adresse), puis ajoute les autres
+  const pr=W.filter(w=>!w.x),pris=new Set;
+  for(const c of L){let w=pr.filter(w=>!pris.has(w)&&memeNom(c.nom,w.n)&&dist(c.lat,c.lon,w.la,w.lo)<.35).sort((a,b)=>b.c-a.c)[0];
+    if(!w&&rue(c.adresse)){const q=pr.filter(w=>!pris.has(w)&&OV[mk].test(w.t)&&rue(w.a)===rue(c.adresse)&&dist(c.lat,c.lon,w.la,w.lo)<.5);if(q.length===1){w=q[0];if(!c.osm)c.nom=w.n}}
+    if(w){pris.add(w);ajoute(c,w)}}
+  for(const w of pr){if(pris.has(w)||!OV[mk].test(w.t)||w.c<60||dist(l.lat,l.lon,w.la,w.lo)>km)continue;const no=norm(w.n);if(!no||nonN.some(x=>memeNorm(x[0],no)&&dist(x[1],x[2],w.la,w.lo)<.35)||L.some(c=>(tel(w.p)&&tel(w.p)===c.tel)||(memeNorm(norm(c.nom),no)&&dist(c.lat,c.lon,w.la,w.lo)<.35)))continue;
+    const c={id:"ov-"+no.slice(0,30)+"-"+w.la.toFixed(4)+"-"+w.lo.toFixed(4),siret:"",metier:mk,nom:w.n,ville:w.v,adresse:"",lat:w.la,lon:w.lo};ajoute(c,w);L.push(c)}
   for(const c of L)c.km=dist(l.lat,l.lon,c.lat,c.lon);
   L.sort((a,b)=>(!!(b.tel||b.email)-!!(a.tel||a.email))||a.km-b.km);return{liste:L,refus}}
+const memeNorm=(a,b)=>a.length>3&&b.length>3&&(a.includes(b)||b.includes(a)),memeNom=(a,b)=>memeNorm(norm(a),norm(b));
+const rue=a=>{const m=/^\s*(\d+)\s*(?:bis|ter|b|t)?,?\s+([^,]+)/i.exec(String(a||""));if(!m)return"";const w=m[2].normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\d{5}.*$/,"").split(/[^a-z0-9]+/).filter(x=>x.length>2&&!/^(rue|avenue|ave|place|route|boulevard|impasse|chemin|allee|faubourg|fbg|les|des)$/.test(x));return w.length?m[1]+w.at(-1):""};
+/* on complète seulement ce qui manque */
+function ajoute(c,w){c.tel=c.tel||tel(w.p);c.email=c.email||mel(w.m);c.site=c.site||vraiSite(w.w);c.facebook=c.facebook||urlsure(w.f)||(vraiSite(w.w)?"":urlsure(w.w));if(!c.adresse&&w.a)c.adresse=w.a+(w.z||w.v?", "+[w.z,w.v].filter(Boolean).join(" "):"");c.ville=c.ville||w.v;c.reseau=c.reseau||w.b;c.ov=1}
+/* L'outil regarde lui-même si chaque commerce a un site, par petits paquets */
+let tour=0;
+async function controle(){const t=++tour,L=R.filter(c=>!c.sv),n=L.length,et=$("et");let k=0,tl;const avant=et.hidden?"":et.textContent;if(!n)return;
+  const dit=()=>{et.hidden=false;et.textContent=k<n?`Je regarde si chaque commerce a un site : ${k} sur ${n}. Tu peux déjà en ouvrir un.`:[avant,"Vérification finie."].filter(Boolean).join(" ")};dit();
+  const un=async()=>{while(L.length&&t===tour&&S.connecte){const p=L.splice(0,8);await verif(p);k+=p.length;if(t!==tour)return;dit();clearTimeout(tl);tl=setTimeout(()=>{if(!$("ch").hidden)liste()},400)}};await Promise.all([un(),un(),un()]);if(t===tour&&k<n)et.textContent="La vérification des sites s'est arrêtée. Relance la recherche."}
+async function verif(p){let x;try{x=await api("/verifier",{liste:p.map(c=>({nom:c.nom,ville:c.ville,tel:c.tel,site:c.site,email:c.email}))})}catch(e){p.forEach(c=>c.sv="?");return}
+  p.forEach((c,i)=>pose(c,x[i]||{etat:"?"}))}
+function pose(c,x){c.sv=x.etat;if(x.etat==="oui")c.site=x.site;else if(x.etat==="panne"){c.panne=x.site;c.site=""}else if(x.etat==="non")c.site=""}
 const adr=(t,v)=>{const x=String(t.adresse||""),i=x.lastIndexOf(" "+t.code_postal+" ");return i>0?beau(x.slice(0,i))+", "+t.code_postal+" "+v:beau(x)};
 /* Un commerce déjà dans le suivi : même numéro, même e-mail, même SIRET ou même nom. */
 function suivi(c){if(D.c[c.id])return D.c[c.id];const n=norm(c.nom),t=(c.tel||"").replace(/\D/g,"");
@@ -118,11 +166,13 @@ function prix(c){const m=METIERS[c.metier],w=[["Prix de base",+D.r.prix]];if(m?.
   if(c.cree&&(new Date-new Date(c.cree))/3155e7>=5)w.push(["Installé depuis plus de 5 ans",30]);return{w,t:Math.ceil(w.reduce((a,x)=>a+x[1],0)/10)*10}}
 
 /* ---------- listes ---------- */
-const etat=c=>c.site?'<span class="t">A déjà un site</span>':c.verif==="non"?'<span class="t g">Sans site, vérifié</span>':'<span class="t o">Aucun site trouvé, à vérifier</span>';
-const ligne=(c,x)=>`<li><div><h3>${e(c.nom)}</h3><small>${e([METIERS[c.metier]?.nom,c.ville,c.km!=null&&!x?c.km.toFixed(1).replace(".",",")+" km":""].filter(Boolean).join(" · "))}</small></div><div>${x||etat(c)}<br><small>${e(c.tel||c.email||"Numéro à trouver")}</small></div><div class="pr">${METIERS[c.metier]?prix(c).t+" €":""}</div><button class="b m" data-id="${e(c.id)}">Ouvrir</button></li>`;
+const etat=c=>c.verif==="non"?'<span class="t g">Pas de site</span>':c.site?'<span class="t">A déjà un site</span>':c.panne?'<span class="t g">Son site ne marche plus</span>':c.sv==="non"?'<span class="t g">Pas de site trouvé</span>':c.sv==="?"?'<span class="t o">Site : pas pu vérifier</span>':'<span class="t">Je vérifie…</span>';
+const ligne=(c,x)=>`<li><div><h3>${e(c.nom)}</h3><small>${e([METIERS[c.metier]?.nom,c.ville,c.km!=null&&!x?c.km.toFixed(1).replace(".",",")+" km":""].filter(Boolean).join(" · "))}</small></div><div>${x||etat(c)}<br><small>${e([c.tel,c.email].filter(Boolean).join(" · ")||"Pas de numéro public")}</small></div><div class="pr">${METIERS[c.metier]?prix(c).t+" €":""}</div><button class="b m" data-id="${e(c.id)}">Ouvrir</button></li>`;
 function liste(){const f=R.filter(c=>(!$("ftel").checked||c.tel||c.email)&&($("fsite").checked||!c.site)&&($("fdeja").checked||!suivi(c)||suivi(c).st==="prep"));
   $("nb").textContent=f.length?`${f.length} commerce${f.length>1?"s":""} à regarder`:"Aucun commerce avec ces filtres";
-  const s=f.slice(0,250);$("li").innerHTML=s.map(c=>{const x=suivi(c);return ligne(x?{...c,...x,km:c.km}:c,x&&x.st!=="prep"?`<span class="t">${ST[x.st]}</span>`:"")}).join("")}
+  const s=f.slice(0,250);$("li").innerHTML=s.map(c=>{const x=suivi(c);return ligne(x?reunir(c,x):c,x&&x.st!=="prep"?`<span class="t">${ST[x.st]}</span>`:"")}).join("")}
+/* fiche enregistrée + infos fraîches : une case vide ne cache jamais une info trouvée */
+const reunir=(c,x)=>{const y={...c};for(const k in x)if(x[k]!==""&&x[k]!=null)y[k]=x[k];y.km=c?.km;if(c?.sv&&x.verif!=="non"&&x.site!=="oui"){y.sv=c.sv;y.site=c.site;y.panne=c.panne}return y};
 const due=c=>(c.st==="envoye"&&c.date&&depuis(c.date)>=3);
 function voirSuivi(){const a=Object.values(D.c),k=$("fst").value||"tous";$("fst").innerHTML=`<option value="tous">Tous (${a.length})</option><option value="due">À relancer (${a.filter(due).length})</option>`+Object.entries(ST).map(([s,n])=>`<option value="${s}">${n} (${a.filter(c=>c.st===s).length})</option>`).join("");$("fst").value=k;
   const f=a.filter(c=>k==="tous"||(k==="due"?due(c):c.st===k)).sort((x,y)=>due(y)-due(x)||String(y.date||"9").localeCompare(String(x.date||"9")));
@@ -133,26 +183,40 @@ function voirSuivi(){const a=Object.values(D.c),k=$("fst").value||"tous";$("fst"
 const lien=c=>D.r.base+"#"+LIEN.code(c);
 function texte(c,k){const s=D.r.sig,u=lien(c);
   if(k==="relance")return`Bonjour, c'est ${s}. Je vous ai écrit pour le site de ${c.nom}. L'aperçu est toujours là : ${u}\nEst-ce que ça vous intéresse ?`;
-  if(k==="mail")return`Bonjour,\n\nJe n'ai pas trouvé de site internet pour ${c.nom}, alors j'ai préparé un aperçu de ce que ça pourrait donner :\n${u}\n\nLe regarder est gratuit et ne vous engage à rien. S'il vous plaît, je le termine avec vos photos, vos horaires et vos prestations.\n\nEst-ce que ça vous intéresse ?\n\n${s}\n\nSi vous préférez ne plus recevoir de message de ma part, répondez simplement « non merci ».`;
+  if(k==="mail")return`Bonjour,\n\n${c.panne&&!c.site?`Le site de ${c.nom} ne s'ouvre plus`:`Je n'ai pas trouvé de site internet pour ${c.nom}`}, alors j'ai préparé un aperçu de ce que ça pourrait donner :\n${u}\n\nLe regarder est gratuit et ne vous engage à rien. S'il vous plaît, je le termine avec vos photos, vos horaires et vos prestations.\n\nEst-ce que ça vous intéresse ?\n\n${s}\n\nSi vous préférez ne plus recevoir de message de ma part, répondez simplement « non merci ».`;
   return`Bonjour, c'est ${s}. J'ai préparé un aperçu de site pour ${c.nom} : ${u}\nEst-ce que ça vous intéresse ?`}
 let anc="ch",mode="",perso=false;
-function ouvrir(id){const c0=R.find(c=>c.id===id),s=(c0&&suivi(c0))||D.c[id];cur=s?{...c0,...s}:{...c0};if(!cur.metier)cur.metier=$("metier").value;const m=METIERS[cur.metier];
+function ouvrir(id){const c0=R.find(c=>c.id===id),s=(c0&&suivi(c0))||D.c[id];cur=s?reunir(c0,s):{...c0};if(!cur.metier)cur.metier=$("metier").value;const m=METIERS[cur.metier];
   // fiches enregistrées avant les nouveaux designs : on reprend les couleurs et prestations du métier si elles n'avaient pas été changées
   if(!cur.d2){if(["terre","rose","foret","nuit"].includes(cur.pal))cur.pal="";if(["Soin du visage|Épilation|Manucure|Modelage|Maquillage","Sur place|À emporter|Menu du jour|Repas de groupe","Burgers|Menus|Sur place|À emporter","Bœuf|Volaille|Charcuterie|Plateaux sur commande","Bouquets|Mariage|Deuil|Plantes","Dépannage|Salle de bain|Chauffage|Chauffe-eau","Peinture intérieure|Façade|Papier peint|Enduits","Portes et fenêtres|Escaliers|Meubles sur mesure|Terrasses","Toiture|Réparation de fuite|Gouttières|Nettoyage","Murs|Dalles|Extension|Rénovation"].includes(cur.services))cur.services="";cur.d2=true}
   cur.pal=cur.pal||m.pal;cur.accroche=cur.accroche||m.accroche;cur.services=cur.services||m.services.join("|");cur.prix=cur.prix||prix(cur).t;perso=false;
-  mode=cur.st==="envoye"||cur.st==="relance"?"relance":!cur.tel&&cur.email?"mail":"sms";fiche();aller("fiche")}
+  mode=cur.st==="envoye"||cur.st==="relance"?"relance":!mob(cur.tel||"")&&cur.email?"mail":"sms";fiche();aller("fiche");completer(cur)}
+/* À l'ouverture, l'outil complète tout seul ce qui manque */
+async function completer(c){if(c.vu&&c.sv&&Date.now()-c.vu<7*864e5)return;const dit=t=>{if(cur===c&&$("cpl"))$("cpl").textContent=t};dit("Je complète la fiche…");let bouge=false;const met=(k,v)=>{if(v&&!c[k]){c[k]=v;bouge=true}};
+  try{let l=c.lat?{lat:c.lat,lon:c.lon}:c.ville?await lieu(c.ville):null;const k=c.lat?1:8;
+    if(l&&!(c.osm&&c.ov)){const m=METIERS[c.metier],[a,b]=await Promise.allSettled([osm(l,m,k),api("/lieux",{lat:l.lat,lon:l.lon,km:k})]);
+      const o=(a.value||[]).find(o=>o.name&&memeNom(o.name,c.nom));if(o){met("tel",tel(o.phone));met("email",mel(o.email));met("horaires",hor(o.opening_hours));met("site",vraiSite(o.website));met("facebook",urlsure(o.facebook));c.osm=1}
+      const w=(b.value||[]).filter(w=>!w.x&&memeNom(w.n,c.nom)).sort((x,y)=>y.c-x.c)[0];if(w){const av=JSON.stringify(c);ajoute(c,w);if(JSON.stringify(c)!==av)bouge=true}}
+    if(S.google&&(!c.horaires||!c.tel||!c.adresse)){const g=await api("/google",{q:[c.nom,c.adresse||c.ville].join(" "),lat:l?.lat,lon:l?.lon,km:k});
+      if(g.nom&&(memeNom(g.nom,c.nom)||(tel(g.tel)&&tel(g.tel)===c.tel))){met("tel",tel(g.tel));met("horaires",horG(g.horaires));met("adresse",String(g.adresse||"").replace(/, France$/,""));if(vraiSite(g.site)){c.site=g.site;c.sv="oui";bouge=true}if(g.ferme){c.fermeG=true;bouge=true}c.gg=1}}
+    if(c.verif!=="non"&&c.site!=="oui"&&(!c.sv||c.sv==="?")){await verif([c]);bouge=true}
+    c.vu=Date.now()
+  }catch(x){dit(x.message);return}
+  const r0=R.find(x=>x.id===c.id);if(r0)for(const k of["tel","email","horaires","adresse","site","sv","panne","facebook","osm","ov"])if(c[k])r0[k]=c[k];
+  if(D.c[c.id]){const{km,...x}=c;D.c[c.id]=x;garde()}
+  if(cur!==c||$("fiche").hidden)return;if(bouge&&!$("fi").contains(document.activeElement)){if(!c.st&&!perso)mode=!mob(c.tel||"")&&c.email?"mail":"sms";fiche()}dit("")}
 function fiche(){const c=cur,p=prix(c),q=encodeURIComponent([c.nom,c.ville].join(" "));
   const inp=(k,n,t="",cl="")=>`<label class="${cl}">${n}<input id="c-${k}" data-k="${k}" type="${t||"text"}" value="${e(k==="services"?c[k].split("|").join(", "):c[k]||"")}"></label>`;
   $("fiche").innerHTML=`<div id="fi"><div><button class="b m" id="ret">Retour</button><h2>${e(c.nom)}</h2><p class="mu">${e([c.adresse||c.ville,c.cree?"ouvert en "+c.cree.slice(0,4):"",c.reg?"en activité au registre officiel":"activité non vérifiée au registre"].filter(Boolean).join(" · "))}</p>${c.reseau?`<p class="mu">Marque ou réseau indiqué : ${e(c.reseau)}. Une franchise a souvent déjà un site.</p>`:""}
-  <section><h3>1. Vérifie qu'il n'a pas de site</h3><p>${etat(c)}</p><div class="act"><a class="b m" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Voir sur Google Maps</a><a class="b m" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">Chercher sur Google</a>${c.facebook?`<a class="b m" target="_blank" rel="noopener" href="${e(c.facebook)}">Facebook</a>`:""}<button class="b m" id="vn">Il n'a pas de site</button><button class="b m" id="vo">Il en a un</button></div></section>
+  <section><h3>1. Ce que l'outil a trouvé</h3><ul class="trouve"><li><span>Site</span><div>${etat(c)}${urlsure(c.site)?` <a href="${e(c.site)}" target="_blank" rel="noopener">${e(hote(c.site))}</a>`:c.panne&&urlsure(c.panne)?` <small>${e(hote(c.panne))}</small>`:""}</div></li>${[["Téléphone",c.tel],["E-mail",c.email],["Adresse",c.adresse],["Horaires",c.horaires]].map(x=>`<li><span>${x[0]}</span><div>${x[1]?e(x[1]):'<span>Pas publié dans les annuaires</span>'}</div></li>`).join("")}</ul>${c.fermeG?'<p class="err">Google indique que ce commerce est définitivement fermé.</p>':""}<p class="mu" id="cpl" role="status"></p><div class="act">${urlsure(c.facebook)?`<a class="b m" target="_blank" rel="noopener" href="${e(c.facebook)}">Sa page</a>`:""}<a class="b m" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Google Maps</a>${c.site&&c.verif!=="non"?'<button class="b m" id="vn">Erreur, il n\'a pas de site</button>':'<button class="b m" id="vo">Erreur, il a un site</button>'}</div></section>
   <section><h3>2. Prix conseillé</h3><div class="big">${p.t} €</div><ul class="why">${p.w.map(x=>`<li><span>${e(x[0])}</span><b>${x[1]} €</b></li>`).join("")}</ul><p class="mu">S'il hésite : 2 x ${Math.ceil(p.t/2)} €. Avec l'assistant : ${p.t+ +D.r.assist} €. C'est une règle de calcul à ajuster, pas un prix de marché.</p><div class="g2" style="margin-top:12px">${inp("prix","Prix que tu demandes (€)","number")}</div></section>
   <section><h3>3. Son site</h3><div class="g2">${inp("nom","Nom affiché","","g1")}${inp("tel","Téléphone","tel")}${inp("email","E-mail","email")}${inp("ville","Ville")}${inp("horaires","Horaires")}${inp("adresse","Adresse","","g1")}${inp("accroche","Phrase d'accueil","","g1")}${inp("services","Prestations, séparées par des virgules","","g1")}<label>Métier<select id="c-metier">${Object.entries(METIERS).map(([k,m])=>`<option value="${k}"${k===c.metier?" selected":""}>${m.nom}</option>`).join("")}</select></label><label>Couleurs<select id="c-pal">${Object.entries(PALETTES).map(([k,m])=>`<option value="${k}"${k===c.pal?" selected":""}>${m.nom}</option>`).join("")}</select></label></div></section>
-  <section><h3>4. Envoie-lui</h3><label>Message<select id="mo"><option value="sms">SMS ou WhatsApp</option><option value="mail">E-mail</option><option value="relance">Relance</option></select></label><textarea id="tx" rows="8" aria-label="Texte du message"></textarea><div class="act" id="en"></div></section>
+  <section><h3>4. Envoie-lui</h3><label>Message<select id="mo"><option value="sms">SMS</option><option value="mail">E-mail</option><option value="relance">Relance</option></select></label><textarea id="tx" rows="8" aria-label="Texte du message"></textarea><p class="err" id="ex" role="alert"></p><div class="act" id="en"></div></section>
   <section><h3>5. Où en es-tu ?</h3><div class="g2"><label>Statut<select id="c-st"><option value="">Pas encore contacté</option>${Object.entries(ST).map(([k,n])=>`<option value="${k}"${k===c.st?" selected":""}>${n}</option>`).join("")}</select></label></div><label style="margin-top:12px">Notes<textarea id="c-notes" rows="3">${e(c.notes)}</textarea></label><div class="act"><button class="b m" id="fin">Télécharger le site final</button>${D.c[c.id]?'<button class="b m" id="sup">Retirer du suivi</button>':""}</div><p class="mu" id="finm" style="margin-top:8px">Le site final n'a plus le bandeau de maquette. À faire quand il a payé et validé les textes.</p></section></div>
   <div class="vue"><div class="act" style="justify-content:center;margin:0 0 12px"><button class="b m" id="vt">Téléphone</button><button class="b m" id="vd">Ordinateur</button><button class="b m" id="cl">Copier le lien</button></div><div class="cad" id="cad"></div></div></div>`;
   $("mo").value=mode;apercu();envoi();
   $("ret").onclick=()=>aller(anc);
-  $("vn").onclick=()=>{cur.verif="non";cur.site="";sauve();fiche()};$("vo").onclick=()=>{cur.site="oui";const r=R.find(x=>x.id===cur.id);if(r)r.site="oui";if(D.c[cur.id])sauve();toast("Noté : il a déjà un site.");aller(anc)};
+  if($("vn"))$("vn").onclick=()=>{cur.verif="non";cur.site="";sauve();fiche()};if($("vo"))$("vo").onclick=()=>{cur.site="oui";cur.verif="";const r=R.find(x=>x.id===cur.id);if(r)r.site="oui";if(D.c[cur.id])sauve();toast("Noté : il a déjà un site.");aller(anc)};
   let dl;$("fi").querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{const k=i.dataset.k;cur[k]=k==="services"?i.value.split(",").map(x=>x.trim()).filter(Boolean).join("|"):i.value;clearTimeout(dl);dl=setTimeout(()=>{sauve();if(k!=="prix")apercu();envoi()},450)});
   $("c-tel").onchange=()=>{const t=tel(cur.tel);if(t){cur.tel=t;$("c-tel").value=t;sauve();envoi()}};
   $("c-pal").onchange=ev=>{cur.pal=ev.target.value;sauve();apercu();envoi()};
@@ -167,11 +231,25 @@ function statut(s){cur.st=s;if(s==="envoye"||s==="relance")cur.date=jour();sauve
 function apercu(){const f=document.createElement("iframe");f.title="Aperçu du site";f.src="voir/index.html?v=2#"+LIEN.code(cur);$("cad").replaceChildren(f)}
 const copier=(t,m)=>navigator.clipboard?.writeText(t).then(()=>toast(m),()=>toast("Copie refusée par le navigateur."))??toast("Copie impossible ici.");
 function envoi(){const c=cur;if(!perso)$("tx").value=texte(c,mode);const t=$("tx").value,T=encodeURIComponent(t),b=[],mail=/^[^\s@]+@[^\s@]+\.\w+$/.test(c.email||""),nt=tel(c.tel);
-  if(mode!=="mail"&&nt){if(mob(nt))b.push(["Ouvrir le SMS",`sms:+${intl(nt)}?&body=${T}`],["Ouvrir WhatsApp",`https://wa.me/${intl(nt)}?text=${T}`]);else b.push(["Appeler (numéro fixe)",`tel:+${intl(nt)}`])}
-  if(mode!=="sms"&&mail)b.push(["Ouvrir le mail dans Gmail",`https://mail.google.com/mail/?${D.r.gmail?"authuser="+encodeURIComponent(D.r.gmail)+"&":""}view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent("Un aperçu de site pour "+c.nom)}&body=${T}`]);
-  $("en").innerHTML=(b.length?b.map((x,i)=>`<a class="b ${i?"":"p"}" data-env target="_blank" rel="noopener" href="${e(x[1])}">${x[0]}</a>`).join(""):`<p class="mu">Ajoute d'abord ${mode==="mail"?"son e-mail":"son numéro"} à l'étape 3. Tu le trouves sur sa fiche Google Maps.</p>`)+'<button class="b" id="cm">Copier le message</button>';
+  const sms=mode!=="mail"&&mob(nt),direct=[];
+  if(sms&&S.sms)direct.push(["sms",nt,"Envoyer le SMS au "+nt]);if(mode!=="sms"&&mail&&S.gmail)direct.push(["mail",c.email,"Envoyer le mail à "+c.email]);
+  if(sms&&!S.sms)b.push(["Ouvrir le SMS",`sms:+${intl(nt)}?&body=${T}`]);if(sms)b.push(["WhatsApp",`https://wa.me/${intl(nt)}?text=${T}`]);if(mode!=="mail"&&nt&&!mob(nt))b.push(["Appeler (numéro fixe)",`tel:+${intl(nt)}`]);
+  if(mode!=="sms"&&mail&&!S.gmail)b.push(["Ouvrir le mail dans Gmail",`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent(objet(c))}&body=${T}`]);
+  const manque=(sms&&!S.sms)?"Pour envoyer le SMS d'ici, branche ton téléphone dans Réglages.":(mode!=="sms"&&mail&&!S.gmail)?"Pour envoyer le mail d'ici, branche ton Gmail dans Réglages.":"";
+  $("ex").textContent="";
+  $("en").innerHTML=direct.map((x,i)=>`<button class="b p" data-dir="${i}">${e(x[2])}</button>`).join("")+(b.length||direct.length?b.map((x,i)=>`<a class="b ${i||direct.length?"":"p"}" data-env target="_blank" rel="noopener" href="${e(x[1])}">${x[0]}</a>`).join(""):`<p class="mu">${mode==="mail"?"Aucun e-mail public trouvé pour lui. Choisis SMS ou ajoute son e-mail à l'étape 3.":"Aucun numéro public trouvé pour lui. Choisis E-mail ou ajoute son numéro à l'étape 3."}</p>`)+'<button class="b" id="cm">Copier le message</button>'+(manque?`<p class="mu" style="flex-basis:100%">${manque}</p>`:"")+(direct.length?'<p class="mu" style="flex-basis:100%">Le lien est raccourci tout seul au moment de l\'envoi.</p>':"");
   $("cm").onclick=()=>copier(t,"Message copié.");
+  $("en").querySelectorAll("[data-dir]").forEach(k=>k.onclick=()=>partir(direct[+k.dataset.dir],k));
   $("en").querySelectorAll("[data-env]").forEach(a=>a.onclick=()=>{const s=mode==="relance"?"relance":"envoye";sauve();toast("Tu as bien envoyé le message ?",[["Oui",()=>statut(s)],["Non"]])})}
+const objet=c=>"Un aperçu de site pour "+c.nom;
+/* Envoi direct : 5 secondes pour annuler, puis le serveur envoie à ce seul commerce */
+let depart=null;
+function partir([canal,a],k){if(depart)return;const c=cur,x={canal,a,objet:objet(c),texte:$("tx").value,relance:mode==="relance"};if(c.st==="refus"){$("ex").textContent="Il a refusé : on ne lui écrit plus.";return}
+  const dit=t=>{if(cur===c&&$("ex"))$("ex").textContent=t};dit("");$("en").querySelectorAll("button,a").forEach(b=>b.disabled=true);
+  const rends=()=>{depart=null;if(cur===c&&!$("fiche").hidden){const p=perso;envoi();perso=p}};
+  depart=setTimeout(async()=>{toast("Envoi en cours…");try{const r=await api("/envoyer",x);const g=cur===c;c.st=x.relance?"relance":"envoye";c.date=jour();c.canal=canal;const{km,...y}=c;D.c[c.id]=y;garde();if(g&&$("c-st"))$("c-st").value=c.st;S.aujourdhui=(S.aujourdhui||0)+1;rends();toast(canal==="mail"?`Mail envoyé à ${c.nom}.`:`SMS confié à ton téléphone pour ${c.nom}.`);if(canal==="sms"&&r.id)suivreSMS(r.id,c)}catch(e){rends();dit(e.message);toast("Pas envoyé. "+e.message)}},5000);
+  toast(`Envoi à ${a} dans 5 secondes.`,[["Annuler",()=>{clearTimeout(depart);rends();toast("Envoi annulé.")}]])}
+async function suivreSMS(id,c){for(const s of[6,15,40]){await pause(s*1000);let x;try{x=await api("/sms",{id})}catch(e){return}if(x.etat==="Failed"){toast(`Le SMS à ${c.nom} n'est pas parti : ${x.erreur||"regarde ton téléphone"}.`,[["OK"]]);return}if(/Sent|Delivered/.test(x.etat)){toast(`SMS parti de ton téléphone pour ${c.nom}.`);return}}toast(`Ton téléphone n'a pas encore envoyé le SMS à ${c.nom}. Vérifie que l'application est ouverte.`,[["OK"]])}
 async function final(){const c=cur;try{const lire=async(u,b)=>{const r=await fetch(u);if(!r.ok)throw 0;return b?new Promise(async k=>{const f=new FileReader;f.onload=()=>k(f.result);f.readAsDataURL(await r.blob())}):r.text()};
   $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html?v=2");const M=await lire("voir/metiers.js?v=2"),P={},fam=METIERS[c.metier].fam;
   await Promise.all([...IMAGES(c.metier).map(async k=>{P[k]=await lire(`voir/photos/${c.metier}-${k}.webp?v=2`,1)}),...POLICES[fam].map(async f=>{const u=await lire(`voir/fonts/${f}.woff2`,1);h=h.replace(`fonts/${f}.woff2`,()=>u)})]);
@@ -183,7 +261,12 @@ function sauver(b,n){const a=document.createElement("a");a.href=URL.createObject
 
 /* ---------- navigation et réglages ---------- */
 function aller(v){if(v!=="fiche")anc=v;for(const k of["ch","fiche","su","re"])$(k).hidden=k!==v;document.querySelectorAll("nav button").forEach(b=>b.dataset.v===anc?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(v==="su")voirSuivi();if(v==="ch"&&R.length)liste();if(v==="re")reglages();scrollTo(0,0)}
-function reglages(){for(const k in DEF){const i=$("r-"+k);i.value=D.r[k];i.onchange=()=>{const v=i.type==="number"?Math.max(0,+i.value||0):i.value.trim();D.r[k]=k==="base"&&!/^https:\/\//.test(v)?DEF.base:v;i.value=D.r[k];garde();toast("Réglage enregistré.")}}}
+function branche(){const L=[["bg","gmail",S.gmail?`Branché : les mails partent de ${S.gmail}. ${S.aujourdhui||0} message(s) aujourd'hui sur ${S.max}.`:"Pas encore branché. À faire une seule fois."],["bs","sms",S.sms?"Branché : les SMS partent de ton téléphone.":"Pas encore branché. Les SMS partent de ton forfait, avec ton numéro."],["bo","google",S.google?`Branché. Il reste ${S.googleRestant} recherches gratuites ce mois-ci, puis ça s'arrête tout seul.`:"L'outil marche sans. Ça ajoute les horaires qui manquent."]];
+  for(const[f,k,t]of L){$(f+"e").textContent=t;$(f+"e").className=S[k]?"ok":"";$(f+"f").hidden=!!S[k];$(f).querySelector(".p").hidden=!!S[k];$(f).querySelector("[data-off]").hidden=!S[k]}}
+const VIDE={gmail:{gmail:""},sms:{smsid:""},google:{google:""}};
+for(const[f,b]of[["bg",()=>({gmail:$("g-m").value,gmailmdp:$("g-p").value,expediteur:$("g-n").value||"CIVILAB"})],["bs",()=>({smsid:$("s-i").value,smsmdp:$("s-p").value})],["bo",()=>({google:$("o-k").value})]]){const go=async(x,k)=>{const er=$(f).querySelector(".err");er.textContent="";k.disabled=true;try{S={...S,...await api("/reglages",x)};$(f).querySelectorAll("input[type=password]").forEach(i=>i.value="");branche();toast("C'est enregistré.")}catch(z){er.textContent=z.message}finally{k.disabled=false}};
+  $(f).onsubmit=ev=>{ev.preventDefault();const x=b();if(!Object.values(x).every(Boolean)){$(f).querySelector(".err").textContent="Remplis toutes les cases.";return}go(x,$(f).querySelector(".p"))};$(f).querySelector("[data-off]").onclick=ev=>go(VIDE[ev.target.dataset.off],ev.target)}
+function reglages(){branche();for(const k in DEF){const i=$("r-"+k);if(!i)continue;i.value=D.r[k];i.onchange=()=>{const v=i.type==="number"?Math.max(0,+i.value||0):i.value.trim();D.r[k]=k==="base"&&!/^https:\/\//.test(v)?DEF.base:v;i.value=D.r[k];garde();toast("Réglage enregistré.")}}}
 $("exp").onclick=()=>sauver(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}),"mes-commerces-"+jour()+".json");
 $("imp").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";try{const x=JSON.parse(await f.text());if(!x||typeof x.c!=="object")throw 0;let n=0;
   for(const[k,c]of Object.entries(x.c)){if(!c||typeof c.nom!=="string"||!Object.hasOwn(ST,c.st)||["__proto__","constructor"].includes(k))continue;const o=D.c[k]||(c.id&&suivi(c));if(o&&String(o.date||"")>=String(c.date||"")&&o.st!=="prep")continue;if(o)delete D.c[o.id];const y={};for(const[q,v]of Object.entries(c))y[q]=["number","boolean"].includes(typeof v)?v:String(v??"");y.id=k;if(!Object.hasOwn(METIERS,y.metier))delete y.metier;D.c[k]=y;n++}
@@ -192,5 +275,6 @@ $("metier").innerHTML=Object.entries(METIERS).map(([k,m])=>`<option value="${k}"
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>aller(b.dataset.v));$("fs").onsubmit=chercher;["ftel","fsite","fdeja"].forEach(i=>$(i).onchange=liste);$("fst").onchange=voirSuivi;
 for(const u of["li","sl"])$(u).onclick=ev=>{const b=ev.target.closest("[data-id]");if(b)ouvrir(b.dataset.id)};
 aller("ch");
+api("/etat").then(x=>{S=x;if(!x.connecte)porte();else reglages()},x=>toast(x.message,[["OK"]]));
 }
 </script></body></html>
