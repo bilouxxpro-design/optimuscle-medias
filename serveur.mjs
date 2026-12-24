@@ -8,7 +8,7 @@ const DIR=process.env.DONNEES||"/donnees",PORT=+process.env.PORT||8080,CLE=proce
 fs.mkdirSync(path.join(DIR,"zones"),{recursive:true});
 const lire=(f,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DIR,f),"utf8"))}catch{return d}};
 const ecrire=(f,o)=>{const p=path.join(DIR,f);fs.writeFileSync(p+".tmp",JSON.stringify(o),{mode:0o600});fs.renameSync(p+".tmp",p)};
-let C=lire("config.json",{}),J=lire("envois.json",[]),V=lire("sites.json",{}),G=lire("google.json",{});
+let C=lire("config.json",{}),J=lire("envois.json",[]),V=lire("sites2.json",{}),G=lire("google.json",{});
 class Err extends Error{constructor(m,s=400){super(m);this.s=s}}
 const auj=()=>new Date().toISOString().slice(0,10),mois=()=>auj().slice(0,7);
 const plat=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -91,7 +91,7 @@ async function verifie(c){const o={nom:String(c.nom||"").slice(0,120),ville:Stri
     const ici=(await Promise.all(E.map(async h=>await existe(h)?h:null))).filter(Boolean);
     for(const h of ici){let p=await page("https://"+h);if(p.ko)p=await page("http://"+h);if(p.ko||p.s>=400||!p.t)continue;let fh="";try{fh=new URL(p.u).hostname}catch{}if(RESEAU.test(fh))continue;const q=h===dm?"email":reconnu(p,o);if(q){r={etat:"oui",site:p.u,par:q};break}}}
   if(!r)r=o.mort?{etat:"panne",site:o.mort}:{etat:"non",...(o.page?{page:o.page}:{})};
-  V[k]={d:Date.now(),r};clearTimeout(verifie.t);verifie.t=setTimeout(()=>{const m=Object.entries(V).filter(e=>Date.now()-e[1].d<14*864e5).slice(-20000);V=Object.fromEntries(m);ecrire("sites.json",V)},3000);return r}
+  V[k]={d:Date.now(),r};clearTimeout(verifie.t);verifie.t=setTimeout(()=>{const m=Object.entries(V).filter(e=>Date.now()-e[1].d<14*864e5).slice(-20000);V=Object.fromEntries(m);ecrire("sites2.json",V)},3000);return r}
 async function verifier(L){if(!Array.isArray(L)||L.length>12)throw new Err("Liste trop longue.");return Promise.all(L.map(c=>verifie(c).catch(()=>({etat:"?"}))))}
 
 /* ---------- Google (facultatif) : bloqué à 900 demandes par mois, sous la part gratuite de 1 000 ---------- */
