@@ -65,6 +65,8 @@ function page(u,n=0){return new Promise(ok=>{let U;try{U=new URL(u)}catch{return
 const resol=new dns.promises.Resolver({timeout:2500,tries:2});
 const existe=h=>TEST?new Promise(ok=>dns.lookup(h,e=>ok(!e))):resol.resolve4(h).then(L=>!L.some(prive),()=>false);
 const RESEAU=/(^|\.)(facebook|instagram|tiktok|linkedin|planity|treatwell|pagesjaunes|tripadvisor|ubereats|deliveroo|just-eat|google|linktr|wikipedia|youtube|twitter|x|doctolib|mappy|yelp|thefork|lafourchette|fr\.foursquare|foursquare|kiute|balinea|flexybeauty|business\.site)\.(com|fr|ee|org|site|be)$/i;
+// le site d'un fournisseur ou d'une enseigne de farine n'est pas le site du commerce
+const FOURNISSEUR=/(^|\.)(banette|baguepi|festivaldespains|rondedespains|campaillette|copaline)\.(fr|com)$/i;
 const GENERIC=new Set("le la les l un une du de des d et a au aux en sur chez sarl sas sasu eurl ei ets etablissement etablissements entreprise monsieur madame mr mme".split(" "));
 const METIER=new Set("boulangerie patisserie boucherie charcuterie traiteur garage auto automobile automobiles coiffure coiffeur salon barber barbershop institut beaute restaurant pizzeria pizza snack kebab burger cafe bar brasserie fleuriste fleurs electricite electricien plomberie plombier chauffage peinture carrelage menuiserie toiture couverture maconnerie paysage paysagiste pneu pneus renovation batiment services service artisan maison artisanale".split(" "));
 const mots=t=>plat(t).replace(/['’]/g," ").split(/[^a-z0-9]+/).filter(Boolean);
@@ -82,9 +84,9 @@ async function verifie(c){const o={nom:String(c.nom||"").slice(0,120),ville:Stri
   const k=crypto.createHash("sha1").update(JSON.stringify(o)).digest("hex"),x=V[k];if(x&&Date.now()-x.d<14*864e5)return x.r;
   let r=null;
   if(o.site&&/\./.test(o.site)){const u=/^https?:/i.test(o.site)?o.site:"https://"+o.site;let h="";try{h=new URL(u).hostname}catch{}
-    if(h&&!RESEAU.test(h)){let p=await page(u);if(p.ko&&u.startsWith("https:"))p=await page(u.replace("https:","http:"));
-      if(p.ko==="ENOTFOUND"||[404,410].includes(p.s))r=null,o.mort=u;else r={etat:"oui",site:p.u||u,par:"annuaire"}}
-    else if(h)o.page=u}
+    if(h&&!RESEAU.test(h)&&!FOURNISSEUR.test(h)){let p=await page(u);if(p.ko&&u.startsWith("https:"))p=await page(u.replace("https:","http:"));
+      let fh="";try{fh=new URL(p.u).hostname}catch{}if(p.ko==="ENOTFOUND"||[404,410].includes(p.s)||/(^|\.)google\.\w+$/.test(fh))o.mort=u;else if(RESEAU.test(fh))o.page=p.u;else r={etat:"oui",site:p.u||u,par:"annuaire"}}
+    else if(h&&!FOURNISSEUR.test(h))o.page=u}
   if(!r){const E=essais(o.nom,o.ville),dm=/@([a-z0-9.-]+\.[a-z]{2,})$/i.exec(o.email)?.[1];if(dm&&!/gmail|orange|wanadoo|hotmail|outlook|live|yahoo|free|sfr|laposte|icloud|neuf|bbox|msn|aol|gmx|me\.com|numericable/i.test(dm))E.unshift(dm.toLowerCase());
     const ici=(await Promise.all(E.map(async h=>await existe(h)?h:null))).filter(Boolean);
     for(const h of ici){let p=await page("https://"+h);if(p.ko)p=await page("http://"+h);if(p.ko||p.s>=400||!p.t)continue;let fh="";try{fh=new URL(p.u).hostname}catch{}if(RESEAU.test(fh))continue;const q=h===dm?"email":reconnu(p,o);if(q){r={etat:"oui",site:p.u,par:q};break}}}
