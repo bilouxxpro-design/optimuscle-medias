@@ -1,0 +1,17 @@
+{
+  "name": "outil-srv",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "hyparquet": "^1.35.3",
+    "hyparquet-compressors": "^1.1.5",
+    "nodemailer": "^11.1.0"
+  }
+}
