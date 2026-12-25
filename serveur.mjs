@@ -148,7 +148,7 @@ const srv=http.createServer(async(q,r)=>{const dit=(s,o,h={})=>{let b=JSON.strin
     if(p==="/entrer"){frein();const[s]=String(C.mdp||"").split(":");if(!C.mdp||!egal(await hache(String(b.mdp||""),s),C.mdp)){rates.push(Date.now());throw new Err("Mot de passe incorrect.",403)}return dit(200,{connecte:true,...etat()},{"set-cookie":cookie(jeton())})}
     if(!connecte(q))throw new Err("Connecte-toi.",401);
     if(p==="/sortir")return dit(200,{},{"set-cookie":cookie("")});
-    const f={"/lieux":()=>lieux(b),"/verifier":()=>verifier(b.liste),"/google":()=>google(b),"/envoyer":()=>envoyer(b),"/reglages":()=>reglages(b),"/sms":async()=>{if(!C.smsid)throw new Err("SMS non branché.");const x=await smsAppel(null,String(b.id||"").slice(0,80));return{etat:x.state||"",erreur:x.recipients?.[0]?.error||""}}}[p];
+    const f={"/court":()=>({lien:court(String(b.lien||"").slice(0,1700))}),"/lieux":()=>lieux(b),"/verifier":()=>verifier(b.liste),"/google":()=>google(b),"/envoyer":()=>envoyer(b),"/reglages":()=>reglages(b),"/sms":async()=>{if(!C.smsid)throw new Err("SMS non branché.");const x=await smsAppel(null,String(b.id||"").slice(0,80));return{etat:x.state||"",erreur:x.recipients?.[0]?.error||""}}}[p];
     if(!f)throw new Err("Introuvable.",404);dit(200,await f())
   }catch(e){if(!(e instanceof Err))console.error(q.url,e.message);if(!r.headersSent)dit(e instanceof Err?e.s:500,{erreur:e instanceof Err?e.message:"Le serveur a eu un souci. Réessaie."})}});
 srv.requestTimeout=120000;srv.listen(PORT,()=>console.log("pret",PORT));
