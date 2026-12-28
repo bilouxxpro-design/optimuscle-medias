@@ -59,7 +59,7 @@ ul.l{list-style:none;padding:0 0 60px}.l li{display:grid;grid-template-columns:m
 <div class="act"><button class="b" id="exp">Enregistrer mes données</button><label class="b" style="cursor:pointer">Charger un fichier<input type="file" id="imp" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0"></label></div>
 <h3>D'où viennent les informations</h3><p class="mu">Registre officiel des entreprises (recherche-entreprises.api.gouv.fr) ; OpenStreetMap, © les contributeurs OpenStreetMap, licence ODbL, via Opendatasoft ; Overture Maps Foundation, overturemaps.org. Les entreprises qui refusent la prospection sont retirées.</p></div></div>
 </main><div id="to" role="status" hidden></div>
-<script src="voir/metiers.js?v=2"></script>
+<script src="voir/metiers.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),e=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -100,7 +100,7 @@ const RES=/(^|\.)(facebook|instagram|tiktok|linkedin|planity|treatwell|pagesjaun
 const hote=u=>{try{return new URL(/^https?:/i.test(u)?u:"https://"+u).hostname}catch(x){return""}},vraiSite=u=>u&&hote(u)&&!RES.test(hote(u))?u:"",urlsure=u=>/^https?:\/\//i.test(u||"")?u:"";
 const mel=m=>/^[^\s@;<>]+@[^\s@;<>]+\.\w+$/.test(m||"")?m.toLowerCase():"";
 /* quel type Overture correspond à quel métier */
-const OV={coiffeur:/hair|barber/,beaute:/beauty_salon|nail_salon|skin_care|^spa|day_spa|esthetic|waxing|eyelash|massage/,restaurant:/^(?!.*(fast_food|pizza|kebab|burger|sandwich)).*(restaurant|brasserie|bistro|steakhouse|creperie)/,snack:/fast_food|pizza|kebab|burger|sandwich|food_truck|taco/,boulangerie:/baker|patisser|pastry/,boucher:/butcher|delicatessen/,cafe:/^(bar|pub|bar_tabac|cafe|coffee_shop|wine_bar|tea_room)$/,fleuriste:/florist|flower/,garage:/automotive_repair|automotive_service|tire_|auto_body|auto_glass|auto_electric/,electricien:/^electrician/,plombier:/plumb|hvac/,peintre:/^paint(ing|er)/,carreleur:/tiling|flooring_contractor/,menuisier:/carpenter|cabinet_maker|windows_install|door_/,couvreur:/roof|gutter/,macon:/mason|concrete/,paysagiste:/landscap|gardener|tree_service/};
+const OV={toiletteur:/pet_groom/,maroquinerie:/leather|luggage|handbag/,epicerie:/grocery|supermarket|convenience/,chauffagiste:/hvac|heating/,coiffeur:/hair|barber/,beaute:/beauty_salon|nail_salon|skin_care|^spa|day_spa|esthetic|waxing|eyelash|massage/,restaurant:/^(?!.*(fast_food|pizza|kebab|burger|sandwich)).*(restaurant|brasserie|bistro|steakhouse|creperie)/,snack:/fast_food|pizza|kebab|burger|sandwich|food_truck|taco/,boulangerie:/baker|patisser|pastry/,boucher:/butcher|delicatessen/,cafe:/^(bar|pub|bar_tabac|cafe|coffee_shop|wine_bar|tea_room)$/,fleuriste:/florist|flower/,garage:/automotive_repair|automotive_service|tire_|auto_body|auto_glass|auto_electric/,electricien:/^electrician/,plombier:/plumb|hvac/,peintre:/^paint(ing|er)/,carreleur:/tiling|flooring_contractor/,menuisier:/carpenter|cabinet_maker|windows_install|door_/,couvreur:/roof|gutter/,macon:/mason|concrete/,paysagiste:/landscap|gardener|tree_service/};
 
 /* ---------- recherche ---------- */
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -228,7 +228,7 @@ function fiche(){const c=cur,p=prix(c),q=encodeURIComponent([c.nom,c.ville].join
   $("fin").onclick=final;if($("sup"))$("sup").onclick=()=>{const g=D.c[cur.id];delete D.c[cur.id];garde();aller("su");toast("Retiré du suivi.",[["Annuler",()=>{D.c[g.id]=g;garde();voirSuivi()}],["OK"]])}}
 const sauve=()=>{cur.st=cur.st||"prep";const{km,...x}=cur;D.c[cur.id]=x;garde();if($("c-st"))$("c-st").value=cur.st};
 function statut(s){cur.st=s;if(s==="envoye"||s==="relance")cur.date=jour();sauve();toast(`${cur.nom} : ${ST[s].toLowerCase()}.`)}
-function apercu(){const f=document.createElement("iframe");f.title="Aperçu du site";f.src="voir/index.html?v=2#"+LIEN.code(cur);$("cad").replaceChildren(f)}
+function apercu(){const f=document.createElement("iframe");f.title="Aperçu du site";f.src="voir/index.html?v=3#"+LIEN.code(cur);$("cad").replaceChildren(f)}
 const copier=(t,m)=>navigator.clipboard?.writeText(t).then(()=>toast(m),()=>toast("Copie refusée par le navigateur."))??toast("Copie impossible ici.");
 /* Lien court dans le message envoyé ; si le serveur ne répond pas, le lien long reste valable */
 const COURT={};let attC;
@@ -257,10 +257,10 @@ function partir([canal,a],k){if(depart)return;const c=cur,x={canal,a,objet:objet
   toast(`Envoi à ${a} dans 5 secondes.`,[["Annuler",()=>{clearTimeout(depart);rends();toast("Envoi annulé.")}]])}
 async function suivreSMS(id,c){for(const s of[6,15,40]){await pause(s*1000);let x;try{x=await api("/sms",{id})}catch(e){return}if(x.etat==="Failed"){toast(`Le SMS à ${c.nom} n'est pas parti : ${x.erreur||"regarde ton téléphone"}.`,[["OK"]]);return}if(/Sent|Delivered/.test(x.etat)){toast(`SMS parti de ton téléphone pour ${c.nom}.`);return}}toast(`Ton téléphone n'a pas encore envoyé le SMS à ${c.nom}. Vérifie que l'application est ouverte.`,[["OK"]])}
 async function final(){const c=cur;try{const lire=async(u,b)=>{const r=await fetch(u);if(!r.ok)throw 0;return b?new Promise(async k=>{const f=new FileReader;f.onload=()=>k(f.result);f.readAsDataURL(await r.blob())}):r.text()};
-  $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html?v=2");const M=await lire("voir/metiers.js?v=2"),P={},fam=METIERS[c.metier].fam;
+  $("finm").textContent="Je prépare le fichier…";let h=await lire("voir/index.html?v=3");const M=await lire("voir/metiers.js?v=3"),P={},fam=METIERS[c.metier].fam;
   await Promise.all([...IMAGES(c.metier).map(async k=>{P[k]=await lire(`voir/photos/${c.metier}-${k}.webp?v=2`,1)}),...POLICES[fam].map(async f=>{const u=await lire(`voir/fonts/${f}.woff2`,1);h=h.replace(`fonts/${f}.woff2`,()=>u)})]);
   const F={};for(const k of LIEN.champs)F[k]=c[k]||"";const j=x=>JSON.stringify(x).replace(/</g,"\\u003c");
-  h=h.replace('<script src="metiers.js?v=2"><\/script>',()=>`<script>${M}\nwindow.PHOTOS=${j(P)};\n/* Infos du site : complète responsable et hebergeur avant la mise en ligne */\nwindow.FINAL=${j({...F,siret:c.siret||"",responsable:"",hebergeur:""})};<\/script>`).replace(/<meta name="robots"[^>]*>/,"").replace("<title>Maquette de site",()=>"<title>"+e(c.nom));
+  h=h.replace('<script src="metiers.js?v=3"><\/script>',()=>`<script>${M}\nwindow.PHOTOS=${j(P)};\n/* Infos du site : complète responsable et hebergeur avant la mise en ligne */\nwindow.FINAL=${j({...F,siret:c.siret||"",responsable:"",hebergeur:""})};<\/script>`).replace(/<meta name="robots"[^>]*>/,"").replace("<title>Maquette de site",()=>"<title>"+e(c.nom));
   sauver(new Blob([h],{type:"text/html"}),"site-"+(norm(c.nom)||"commerce")+".html");$("finm").textContent="Fichier téléchargé. Avant la mise en ligne : vraies photos, responsable et hébergeur dans les mentions légales."
  }catch(x){$("finm").textContent="Le téléchargement marche seulement quand l'outil est en ligne. Demande-moi le site final en attendant."}}
 function sauver(b,n){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}

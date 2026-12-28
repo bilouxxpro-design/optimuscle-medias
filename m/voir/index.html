@@ -116,7 +116,7 @@ dialog{margin:auto;width:min(520px,calc(100% - 32px));padding:28px;border:0;back
 
 /* ===== CHANTIER : du plan au résultat ===== */
 .chantier{--ti:Schibsted,sans-serif;--tx:Schibsted,sans-serif;--rad:999px;font-family:var(--tx)}.chantier h1,.chantier h2,.chantier h3,.chantier .tel,.chantier .logo{font-weight:800;letter-spacing:-.045em}
-.chantier .hero{min-height:var(--vh);display:flex;flex-direction:column;padding-top:104px}.chantier h1{line-height:.95}
+.chantier .hero{min-height:var(--vh);display:flex;flex-direction:column;padding-top:104px}.chantier h1{line-height:1.06}
 .chantier .haut{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 60px;align-items:end;padding-bottom:30px}.chantier .haut p{font-size:clamp(19px,1.6vw,23px);line-height:1.4;margin-bottom:20px}
 .avap{position:relative;flex:1;min-height:380px;overflow:hidden;--x:50%;touch-action:pan-y;background:var(--bg)}
 .avap img{position:absolute;inset:0}.avap .res{clip-path:inset(0 0 0 var(--x))}.avap .pl{mix-blend-mode:multiply}
@@ -154,7 +154,7 @@ dialog{margin:auto;width:min(520px,calc(100% - 32px));padding:28px;border:0;back
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.anim .rv{clip-path:none}.anim .rv img{transform:none}.rail{height:auto!important;padding-block:84px}.rail .fixe{position:static;height:auto}.piste{width:auto;overflow-x:auto;transform:none!important}}
 </style></head><body>
 <main id="app"></main>
-<script src="metiers.js?v=2"></script>
+<script src="metiers.js?v=3"></script>
 <script>
 {
 // Celui qui propose la maquette. Fixé ici, jamais lu dans le lien.
@@ -188,11 +188,11 @@ function rendre(){
   const li=(f)=>avec.map(([s,k],i)=>`<li style="--i:${i}">${f(e(s),k,i)}</li>`).join("");
   const lieu=(t)=>`<section class="lieu">${img("l")}<div class="w"><h2>${t}</h2></div></section>`;
   const DES={
-    salon(){const b=/barb|men\b|homme|gentle/.test(nom)&&o.metier==="coiffeur",t={coiffeur:b?["5","h","2"]:["1","h","4"],beaute:["2","h","4"],fleuriste:["1","h","4"]}[o.metier];
+    salon(){const b=/barb|men\b|homme|gentle/.test(nom)&&o.metier==="coiffeur",t={coiffeur:b?["5","h","2"]:["1","h","4"],beaute:["2","h","4"],fleuriste:["1","h","4"],toiletteur:["1","h","2"],maroquinerie:["1","h","4"]}[o.metier];
       return `<div class="hero" id="haut"><div class="w">${h1}<div class="chapo"><p>${ici}. ${e(o.accroche)}</p>${btn()}</div></div><div class="trio">${t.map((k,i)=>`<figure style="--i:${i}">${img(k,1)}</figure>`).join("")}</div></div>
-      <section class="sec prest" id="services"><div class="w"><h2 class="t">Nos prestations</h2><div class="liste"><div><ul>${li((s,k)=>`<a href="${e(lien)}">${s}</a><figure class="rv">${img(k)}</figure>`)}</ul>${aussi}</div>${avec.length?`<div class="cadre">${avec.map(([,k])=>img(k)).join("")}</div>`:""}</div></div></section>${lieu(o.metier==="fleuriste"?"Passez nous voir":"Prenez place")}`},
+      <section class="sec prest" id="services"><div class="w"><h2 class="t">${o.metier==="maroquinerie"?"En boutique":"Nos prestations"}</h2><div class="liste"><div><ul>${li((s,k)=>`<a href="${e(lien)}">${s}</a><figure class="rv">${img(k)}</figure>`)}</ul>${aussi}</div>${avec.length?`<div class="cadre">${avec.map(([,k])=>img(k)).join("")}</div>`:""}</div></div></section>${lieu({fleuriste:"Passez nous voir",maroquinerie:"Passez nous voir",toiletteur:"On prend soin de lui"}[o.metier]||"Prenez place")}`},
     table(){return `<div class="plein" id="haut">${img("h",1)}<div class="w">${h1}<div class="chapo"><p>${ici}. ${e(o.accroche)}</p>${btn()}</div></div></div>
-      <section class="sec prest" id="services"><div class="w"><div class="tete"><h2>${{restaurant:"À table",cafe:"Au comptoir",boulangerie:"En vitrine",boucher:"À l'étal"}[o.metier]}</h2></div>${avec.length?`<ul class="carte">${li((s,k)=>`<a href="${e(lien)}">${img(k)}<h3>${s}</h3></a>`)}</ul>`:""}${aussi}</div></section>${lieu(o.ville?"On vous attend à "+e(o.ville):"On vous attend")}`},
+      <section class="sec prest" id="services"><div class="w"><div class="tete"><h2>${{restaurant:"À table",cafe:"Au comptoir",boulangerie:"En vitrine",boucher:"À l'étal",epicerie:"En rayon"}[o.metier]}</h2></div>${avec.length?`<ul class="carte">${li((s,k)=>`<a href="${e(lien)}">${img(k)}<h3>${s}</h3></a>`)}</ul>`:""}${aussi}</div></section>${lieu(o.ville?"On vous attend à "+e(o.ville):"On vous attend")}`},
     snack(){const v=/pizz/.test(nom)?"pizza":/kebab|doner|tacos|wrap|istanbul|bosphore|anatol/.test(nom)?"wrap":"burger";
       return `<div class="affiche ${v}" id="haut"><div class="w" style="width:100%;grid-area:1/1">${h1}</div><div class="plat">${img(v,1)}</div><div class="w chapo" style="width:100%"><p>${ici}. ${e(o.accroche)}</p>${btn()}</div></div>
       <section class="sec prest" id="services"><div class="w"><h2>Vous avez faim ?</h2>${avec.length?`<ul class="menu">${li((s,k)=>`<a href="${e(lien)}"><h3>${s}</h3><figure class="rv">${img(k)}</figure></a>`)}</ul>`:""}${aussi}</div></section>`},
@@ -212,7 +212,7 @@ function rendre(){
     <dl>${infos.map(x=>`<div><dt>${x[0]}</dt><dd${x[1][0]==="@"?' class="av"':""}>${x[1].replace(/^@/,"")}</dd></div>`).join("")}</dl><a class="btn" style="margin-top:26px" target="_blank" rel="noopener" href="${e(maps)}">Voir l'itinéraire</a></div>
     ${form?`<form class="dm"><h3>${fam==="chantier"?"Votre demande de devis":"Votre demande"}</h3><label>Votre nom<input name="n" autocomplete="name" required maxlength="80"></label>${S.length?`<label>Pour<select name="s">${S.map(x=>`<option>${e(x)}</option>`).join("")}</select></label>`:""}<label>Votre message<textarea name="t" maxlength="500" placeholder="${fam==="chantier"?"Vos travaux, votre ville":"Le jour et l'heure qui vous vont"}"></textarea></label><button class="btn">${mob||!o.email?"Préparer le SMS":"Préparer l'e-mail"}${fl}</button><p class="fm" role="status" hidden></p></form>`:""}</div></section>
   <footer><div class="w"><span>${e(o.nom)}${o.ville?", "+e(o.ville):""}</span>${F?'<button type="button" id="ml">Mentions légales</button>':""}</div></footer>
-  <div class="barre">${o.tel?`<a class="btn" href="${e(lien)}">Appeler</a>`:""}<a class="btn" href="${o.tel?e(maps):"#contact"}"${o.tel?' target="_blank" rel="noopener"':""}>${o.tel?"Itinéraire":"Nous contacter"}</a></div>
+  <div class="barre">${o.tel||!F?`<a class="btn" href="${e(lien)}">Appeler</a>`:""}<a class="btn" href="${o.tel?e(maps):"#contact"}"${o.tel?' target="_blank" rel="noopener"':""}>${o.tel?"Itinéraire":"Nous contacter"}</a></div>
   ${F?`<dialog id="dl"><h2 style="font-size:30px">Mentions légales</h2><p>Éditeur : ${e(o.nom)}${o.siret?", SIRET "+e(o.siret):""}<br>${e(o.adresse)}<br>${e(o.tel)}</p><p>Responsable de la publication : ${e(o.responsable||"à compléter")}</p><p>Hébergeur : ${e(o.hebergeur||"à compléter")}</p><p>Photos : Unsplash</p><form method="dialog"><button class="btn s">Fermer</button></form></dialog>`:""}`;
   if(F)$1("#ml").onclick=()=>$1("#dl").showModal();
   const fo=$1("form.dm");
