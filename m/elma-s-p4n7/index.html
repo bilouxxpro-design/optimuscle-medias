@@ -1,101 +1,129 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c263d">
-<title>ELMA.S · Plâtrerie et peinture à Audincourt</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f1ece4">
+<title>ELMA.S · Plâtrier peintre à Audincourt</title>
 <meta name="description" content="Aperçu de site pour ELMA.S, plâtrier peintre à Audincourt.">
-<meta property="og:title" content="ELMA.S · Plâtrerie et peinture à Audincourt"><meta property="og:description" content="Aperçu de votre site"><meta property="og:image" content="https://nacre.optimuscle.tech/m/elma-s-p4n7/share.jpg">
+<meta property="og:title" content="ELMA.S · Plâtrier peintre à Audincourt"><meta property="og:description" content="Aperçu de votre site"><meta property="og:image" content="https://nacre.optimuscle.tech/m/elma-s-p4n7/share.jpg">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c263d'/%3E%3Cpath d='M22 8H12v16h10M12 16h8' stroke='%23fff' stroke-width='3.4' fill='none'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Schibsted;src:url(schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--nuit:#0c263d;--bg:#fff;--gris:#edf0f2;--mute:#4e6070;--lig:#cfd7dd;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--mur:#f1ece4;--nuit:#0c263d;--pale:#d3cabd;--pad:clamp(20px,5vw,76px);--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--nuit);font:400 18px/1.5 Schibsted,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}ul{list-style:none}button,input,select,textarea{font:inherit;color:inherit;border:0;border-radius:0}
-:focus-visible{outline:3px solid #2f7fc0;outline-offset:3px}
-.w{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
-h1,h2{font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}h2{font-size:clamp(38px,5.4vw,74px)}
-.demo{background:var(--nuit);color:#fff;font-size:14px;line-height:1.35;padding:9px var(--pad);text-align:center;text-wrap:balance}.demo a{font-weight:650;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--lig)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
-.logo{display:block;width:78px;height:64px;overflow:hidden;font-weight:800;font-size:22px;line-height:64px}.logo img{transform:scale(1.32)}
-nav{display:flex;gap:32px;align-items:center;font-weight:600;font-size:17px}nav a:not(.btn){padding:10px 0}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 28px;background:var(--nuit);color:#fff;font-weight:650;border-radius:8px;cursor:pointer;transition:background .25s,transform .2s var(--ease)}.btn:hover{background:#1c466b}.btn:active{transform:scale(.98)}
-nav .btn{min-height:46px;padding:4px 20px}
-/* accueil : cinq coups de rouleau découvrent la photo */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(28px,4vw,56px)}
-h1{font-size:clamp(43px,6vw,88px)}.hero p{font-size:clamp(19px,1.6vw,23px);color:var(--mute);margin:22px 0 30px;max-width:30ch}
-.cta{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}.txt{font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;padding:10px 0}
-.note{display:flex;align-items:center;gap:10px;margin-top:28px;font-weight:600;font-size:17px}.et{color:#b87900;letter-spacing:2px}
-figure{position:relative;overflow:hidden;background:var(--gris);border-radius:10px}
-.hero figure{height:min(72svh,680px)}.hero figure img{object-position:50% 60%}
-.roul{position:absolute;inset:0;display:flex}.roul i{flex:1;margin-right:-1px;background:var(--nuit);transform-origin:50% 100%;animation:passe .75s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i)*.16s + .15s)}.roul i:nth-child(even){transform-origin:50% 0}
-@keyframes passe{to{transform:scaleY(0)}}
-.ex::after{content:"Photo d'exemple";position:absolute;right:10px;top:10px;background:#fff;color:var(--nuit);font-size:14px;font-weight:600;padding:5px 10px;border-radius:5px}
-.ex figcaption{display:none}
-.sec{padding-block:clamp(68px,9vw,130px)}
-.trav{background:var(--nuit);color:#fff}.trav ul{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,6vw,90px);margin-top:clamp(26px,4vw,54px)}
-.trav li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-top:1px solid #ffffff40;font-size:clamp(23px,2.4vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.15;transition:padding .35s var(--ease)}.trav li a:hover{padding-left:14px}.trav svg{width:26px;flex:none}
-.tete{display:flex;justify-content:space-between;align-items:end;gap:14px 50px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,52px)}.tete p{color:var(--mute);max-width:32ch}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duo figure{aspect-ratio:4/5}
-figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:10px 18px 4px 0;font-weight:650;font-size:17px;border-radius:0 10px 0 0}
-.sdb{margin-top:clamp(48px,6vw,84px)}.sdb h3{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.03em;line-height:1.1;margin-bottom:20px}
-.avis{background:var(--gris)}.avis .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px)}
-.big{font-size:clamp(100px,14vw,200px);font-weight:800;letter-spacing:-.06em;line-height:.9}.avis .src{color:var(--mute);margin:10px 0 0}
-blockquote{padding:24px 0;border-top:1px solid #b9c4cc}blockquote:first-child{border:0;padding-top:0}blockquote p{font-size:clamp(20px,1.8vw,25px);line-height:1.4;font-weight:500}blockquote footer{margin-top:10px;color:var(--mute);font-size:16px}
-.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start}
-.tel{display:inline-block;font-weight:800;font-size:clamp(38px,4.6vw,66px);letter-spacing:-.04em;line-height:1;margin:26px 0 30px;white-space:nowrap}
-dl div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--lig)}dt{color:var(--mute)}dd{font-weight:600}
-form{background:var(--gris);padding:clamp(22px,3vw,42px);border-radius:10px;display:grid;gap:20px}form h3{font-size:28px;letter-spacing:-.03em;line-height:1.1}label{display:grid;gap:7px;font-weight:600;font-size:16px}
-input,select,textarea{width:100%;min-height:54px;padding:12px 14px;background:#fff;border:1.5px solid #8496a5;border-radius:6px;font-weight:400;font-size:18px}textarea{min-height:100px;resize:vertical}form p{font-size:15px;color:var(--mute)}
-.pied{border-top:1px solid var(--lig);padding:26px 0;font-size:15px;color:var(--mute)}
-.barre{display:none}
-@media(max-width:820px){
- body{padding-bottom:calc(75px + env(safe-area-inset-bottom))}nav a:not(.btn){display:none}header .w{height:68px}.logo{width:70px;height:58px}
- .hero,.avis .w,.ct{grid-template-columns:minmax(0,1fr)}.hero{padding-top:26px;gap:30px}.hero p{margin:16px 0 22px}.hero .btn{width:100%}.hero figure{height:auto;aspect-ratio:4/5}.note{margin-top:14px}.cta .txt{display:none}
- .trav ul{grid-template-columns:minmax(0,1fr)}.trav li a{padding:19px 0}
- .duo.l{grid-template-columns:minmax(0,1fr)}.sdb .duo{gap:8px}.sdb figure{aspect-ratio:3/5}figcaption{font-size:16px;padding:8px 12px 2px 0}
- form .btn{width:100%}.barre.off{transform:translateY(110%)}
- .barre{display:block;transition:transform .35s var(--ease);position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lig)}.barre .btn{width:100%}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--mur);color:var(--nuit);font:500 18px/1.45 Schibsted,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit;text-decoration:none}ul{list-style:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2f7fc0;outline-offset:4px}
+h1,h2,.mot{font-weight:800;letter-spacing:-.055em;line-height:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:8px 32px;border-radius:99px;background:var(--mur);color:var(--nuit);font-weight:700;font-size:19px;transition:transform .3s var(--ease)}.btn:hover{transform:scale(1.03)}.btn:active{transform:scale(.97)}.btn svg{width:20px}
+/* le rouleau */
+.roul{position:absolute;left:0;top:0;z-index:4;pointer-events:none;will-change:transform}
+.roul svg{display:block;width:100%;overflow:visible}
+.couche{position:absolute;inset:0;z-index:3;will-change:clip-path}
+/* accueil */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden}
+.cadre{position:absolute;inset:0;overflow:hidden}
+.cadre img{position:absolute;left:0;bottom:0;height:80%;object-position:42% 100%;filter:brightness(1.1);-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+.cadre::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#0c263dd9)}
+.couche.mur{background:var(--mur)}
+.top{position:absolute;z-index:6;left:0;right:0;top:0;padding:14px var(--pad) 0;display:flex;justify-content:space-between;align-items:center}
+.logo{width:74px;height:70px;overflow:hidden;font-weight:800;font-size:24px;line-height:70px;margin-left:-12px}.logo img{mix-blend-mode:multiply;transform:scale(1.35);filter:contrast(1.05)}
+.top>a:last-child{font-weight:700;font-size:17px;padding:12px 0}
+.titre{position:absolute;z-index:5;left:var(--pad);right:var(--pad);top:102px}
+h1{font-size:clamp(58px,17.4vw,86px)}h1 span{display:block;overflow:clip;overflow-clip-margin:.12em}h1 b{display:block;font-weight:inherit;animation:monte .9s var(--ease) both}h1 span+span b{animation-delay:.12s}
+@keyframes monte{from{transform:translateY(120%)}}
+.titre p{margin-top:16px;font-size:18px;font-weight:600}
+.bas{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:max(26px,env(safe-area-inset-bottom));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .8s var(--ease)}.pret .bas{opacity:1;transform:none}
+.bas p{font-weight:600;line-height:1.25;text-align:right;font-size:16px}
+/* prestations : chaque mot se peint en descendant */
+.mots{padding:clamp(96px,14vw,190px) var(--pad) clamp(80px,10vw,150px)}
+.mots li{padding:.05em 0 .1em;font-size:clamp(50px,14.6vw,86px);line-height:1.06}
+.mot{line-height:1.12;display:inline-block;padding-right:.08em;color:transparent;background:linear-gradient(90deg,var(--nuit) 50%,var(--pale) 50%) calc(100% - var(--p,0)*100%) 0/200% 100%;-webkit-background-clip:text;background-clip:text}
+/* photos pleine largeur */
+.plein{position:relative;height:118vw;max-height:900px;overflow:hidden}.plein img{height:116%;will-change:transform}
+/* pendant / après */
+.avap{position:relative;height:300vh}.fixe{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--nuit)}
+.scene{position:absolute;inset:0;overflow:hidden}
+.couche.p{overflow:hidden}.scene .ap,.scene .pd{position:absolute;inset:0}
+.pd img{position:absolute;left:0;top:0;width:auto;max-width:none;height:112%;object-fit:fill}
+.scene h2{position:absolute;left:var(--pad);bottom:34px;color:#fff;font-size:clamp(70px,21vw,104px);z-index:2}
+.scene .o{position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0c263dcc)}
+/* avis */
+.note{position:relative;height:100svh;max-height:1000px;overflow:hidden}.note img{height:112%;object-position:62% 100%;filter:brightness(1.06)}
+.note div{position:absolute;left:var(--pad);top:clamp(50px,9vh,100px)}.note strong{display:block;font-size:clamp(150px,47vw,330px);font-weight:800;letter-spacing:-.075em;line-height:.8;margin-left:-.04em}.note span{display:block;margin-top:26px;font-weight:650;font-size:20px}
+.dit{padding:clamp(96px,13vw,180px) var(--pad)}
+.dit blockquote p{font-weight:750;letter-spacing:-.04em;line-height:1.08;font-size:clamp(38px,10.2vw,54px)}.dit i{font-style:normal;color:var(--pale);transition:color .35s}.dit i.v{color:var(--nuit)}
+.dit footer{margin-top:20px;font-weight:600}.dit .pt{display:grid;gap:44px;margin-top:76px}.dit .pt p{font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:650}.dit .pt footer{margin-top:10px}
+/* fin */
+.fin{position:relative;min-height:100svh;background:var(--nuit);color:var(--mur);overflow:hidden;display:grid;align-content:space-between;padding:clamp(80px,12vw,130px) var(--pad) 30px;gap:60px}
+.fin>*:not(.couche):not(.roul){position:relative}
+.fin h2{font-size:clamp(66px,19.6vw,150px)}.fin .num{display:inline-block;font-weight:750;letter-spacing:-.04em;font-size:clamp(38px,11.4vw,84px);line-height:1;white-space:nowrap;margin-bottom:28px}
+.act{display:flex;flex-wrap:wrap;gap:12px}.btn.v{background:none;color:var(--mur);box-shadow:inset 0 0 0 2px #f1ece480}
+.inf{display:flex;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;font-size:16px;font-weight:550;color:#cbd3d8}.inf a{text-decoration:underline;text-underline-offset:4px;color:var(--mur)}
+.fl{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;background:var(--nuit);color:var(--mur);display:grid;place-items:center;box-shadow:0 0 0 2px var(--mur);transform:scale(0);transition:transform .45s var(--ease)}.fl.on{transform:none}.fl svg{width:27px}
+.ex::before{content:"Photo d'exemple";position:absolute;z-index:3;right:12px;top:90px;background:var(--mur);color:var(--nuit);font-size:14px;font-weight:650;padding:5px 11px;border-radius:99px}
+@media(max-width:820px){.act .btn{flex:1}}
+@media(min-width:821px){
+ .hero{max-height:none}.cadre{left:46%}.cadre img{height:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 78%}.cadre::after{display:none}
+ .top{right:54%;padding-top:30px}.titre{top:50%;right:56%;transform:translateY(-54%)}h1{font-size:clamp(76px,8.9vw,164px)}.titre p{font-size:22px;margin-top:28px}
+ .bas{right:56%;bottom:44px;color:var(--nuit);justify-content:flex-start;gap:28px}.bas p{text-align:left}.bas .btn{background:var(--nuit);color:var(--mur)}
+ .duo{display:grid;grid-template-columns:1.1fr .9fr}.mots{padding-block:16vh}.mots li{font-size:clamp(76px,8.4vw,150px)}.duo .plein{position:sticky;top:0;height:100vh;max-height:none}
+ .scene{left:54%}.fixe::before{content:"La même\Asalle de bain";white-space:pre;position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);color:var(--mur);font-weight:800;letter-spacing:-.055em;line-height:.94;font-size:clamp(64px,7.2vw,130px)}.scene h2{font-size:clamp(60px,6vw,104px);left:36px}
+ .note img{height:128%;object-position:50% 45%}
+ .dit blockquote p{font-size:clamp(54px,6.2vw,108px);max-width:17ch}.dit .pt{grid-template-columns:1fr 1fr}.dit .pt p{font-size:30px;max-width:24ch}
+ .fl{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.roul{display:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="demo">Aperçu préparé par CIVILAB, pas encore le site officiel. <a href="sms:+33745418499?&amp;body=Bonjour%2C%20j%27ai%20vu%20l%27aper%C3%A7u%20pour%20ELMA.S.">Me répondre</a></div>
-<header><div class="w"><a class="logo" href="#haut" aria-label="ELMA.S, accueil"><img data-g="ALf8eb5oqAEzBsr1y-8dZ5B71ha7u8pLHralrBuBvOGXAxiH2cwp4NkL3XoxlU0biFIei8-eKmy6SUmuZIU_dEJbpSkEr67a5Z9f4qztD1IoQyPMRFPy_njAvokZLdu_5TPgjYG0sXsNwTmOQ4pM" data-t="ELMA.S" alt="ELMA.S"></a>
-<nav aria-label="Menu"><a href="#travaux">Travaux</a><a href="#chantiers">Chantiers</a><a href="#avis">Avis</a><a class="btn" href="tel:+33640185533">06 40 18 55 33</a></nav></div></header>
-<main id="haut">
-<section class="w hero"><div><h1>Plâtrerie et peinture à Audincourt</h1><p>ELMA.S refait vos murs, vos plafonds et vos sols.</p>
-<div class="cta"><a class="btn" href="tel:+33640185533">Appeler pour un devis</a><a class="txt" href="#chantiers">Voir les chantiers</a></div>
-<a class="note" href="#avis"><span class="et" aria-hidden="true">★★★★★</span>5,0 sur Google, 7 avis</a></div>
-<figure><img data-g="ALf8eb4TB6FQEzQXx_KEQaKCw3k1l6h9-D-72_8UoiQ4wPa448uddQ34qMTcrJRqBKr9vD_Q1jIs66JvIwkLl_7mdkxp-6TvkYaduBb-KK6LTQc_4UWgezIQpzrHb4AwROx8KdrFJTskAK2Hsxgv" data-x="ex-1.webp" alt="Salon blanc avec plafond décoratif et spots" fetchpriority="high"><div class="roul" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div></figure></section>
-<section class="trav sec" id="travaux"><div class="w"><h2>Du mur brut à la pièce finie</h2><ul></ul></div></section>
-<section class="sec" id="chantiers"><div class="w"><div class="tete"><h2>Nos chantiers</h2></div>
-<div class="duo l"><figure><img loading="lazy" data-g="ALf8eb5KGIlrMgWOyZsKNk9Hc9EPoBRKAKIsHlcuOEUWlm20YcwRqA9UyF7YSsaqD9uV_KbAJKmEyPPeqjC3sM7Df0hsOZP4UlZ33K3bW1aU8e6w_8aUXQSxJZD8m2qvLzcv_fLT9uQVfxyYMbRO" data-x="ex-3.webp" alt="Mur de salon avec un enduit décoratif nacré"><figcaption>Mur décoratif</figcaption></figure>
-<figure><img loading="lazy" data-g="ALf8eb7cQrvMTKsl6lqgj4bk0gIUF5DU-uVt91yD1kBEaHzFjrBqC73uA92wDCIZXu9_8uJ00qIt2nFmqDNfghU_EqaJOzox28bgcR41jV05W_GnLIUw3sUWfZTHQwurAO4ZhJRbIB7LFuqMYZOB" data-x="ex-l.webp" alt="Pièce aux murs et plafond blancs, avec un pan de mur bleu à motifs"><figcaption>Murs et plafond</figcaption></figure></div>
-<div class="sdb"><h3>Une salle de bain, pendant et après</h3><div class="duo"><figure><img loading="lazy" data-g="ALf8eb6CN7Jt5xDIaIGDBLeyrBDSS3RBQgosBz6r_V_Ku45wi1tpZDmpF8gvJF9ruwJW7SmRwZQU_-8lvrrPkUruu8opXHpfSyPfyyNZ8FR0Ovw_MC4hBhRFukM7R3oOMcSf_8vCZxbYorkkJxI" data-x="ex-4.webp" alt="La salle de bain pendant les travaux" style="object-position:20% 50%"><figcaption>Pendant</figcaption></figure>
-<figure><img loading="lazy" data-g="ALf8eb6_8RIRbZl7rrY-7rkZiPs2SasY1uAryGilVufj8W2GkXyGMGD5Za-eTzw11r2x49f-Gze0eb0hsNMyzW_q1Jx8o0xlbng8GefTKlfS6DHyTBcsYT8Nnuu-NI_maEFFGC8CQFw-0FBd9mFd" data-x="ex-1.webp" alt="La salle de bain terminée, meuble en bois et miroir"><figcaption>Après</figcaption></figure></div></div></div></section>
-<section class="avis sec" id="avis"><div class="w"><div><h2 class="big">5,0</h2><p class="src">7 avis sur Google, décembre 2026</p></div><div>
-<blockquote><p>« Le travail est impeccable, réalisé avec soin, et les délais ont été parfaitement respectés. »</p><footer>KM, juin 2026</footer></blockquote>
-<blockquote><p>« Très professionnel. Travail propre. Je suis satisfaite de la prestation. »</p><footer>Laura D., juin 2026</footer></blockquote>
-<blockquote><p>« Très bon professionnel, je recommande. »</p><footer>Melanie L., juillet 2026</footer></blockquote></div></div></section>
-<section class="w sec ct" id="devis"><div><h2>Parlons de vos travaux</h2><a class="tel" href="tel:+33640185533">06 40 18 55 33</a>
-<dl><div><dt>Horaires</dt><dd>Lundi au vendredi<br>8h30 à 12h, 13h30 à 18h</dd></div><div><dt>Ville</dt><dd>25400 Audincourt</dd></div></dl></div>
-<form><h3>Demande de devis</h3><label>Votre nom<input name="n" autocomplete="name" required maxlength="80"></label><label>Travaux<select name="s"></select></label><label>Votre projet<textarea name="t" maxlength="500" placeholder="La pièce, la surface, votre ville" required></textarea></label><button class="btn">Préparer le SMS</button><p role="status">Votre téléphone ouvre le message déjà rédigé.</p></form></section>
+<main>
+<section class="hero" id="haut">
+ <div class="cadre"><img data-g="ALf8eb4TB6FQEzQXx_KEQaKCw3k1l6h9-D-72_8UoiQ4wPa448uddQ34qMTcrJRqBKr9vD_Q1jIs66JvIwkLl_7mdkxp-6TvkYaduBb-KK6LTQc_4UWgezIQpzrHb4AwROx8KdrFJTskAK2Hsxgv" data-x="ex-1.webp" alt="Salon blanc avec plafond décoratif et spots" fetchpriority="high"><div class="couche mur"></div><div class="roul"></div></div>
+ <div class="top"><a class="logo" href="#haut" aria-label="ELMA.S"><img data-g="ALf8eb5oqAEzBsr1y-8dZ5B71ha7u8pLHralrBuBvOGXAxiH2cwp4NkL3XoxlU0biFIei8-eKmy6SUmuZIU_dEJbpSkEr67a5Z9f4qztD1IoQyPMRFPy_njAvokZLdu_5TPgjYG0sXsNwTmOQ4pM" data-t="ELMA.S" alt="ELMA.S"></a><a href="tel:+33640185533">06 40 18 55 33</a></div>
+ <div class="titre"><h1><span><b>On refait</b></span><span><b>vos murs.</b></span></h1><p>Plâtrier peintre à Audincourt</p></div>
+ <div class="bas"><a class="btn" href="tel:+33640185533">Appeler</a><p>5,0 sur Google<br>7 avis</p></div>
+</section>
+<div class="duo"><section class="mots" aria-label="Prestations"><ul><li><span class="mot">Plâtrerie</span></li><li><span class="mot">Peinture</span></li><li><span class="mot">Isolation</span></li><li><span class="mot">Décoration</span></li><li><span class="mot">Sols</span></li><li><span class="mot">Intérieurs</span></li></ul></section>
+<div class="plein"><img data-px loading="lazy" data-g="ALf8eb5KGIlrMgWOyZsKNk9Hc9EPoBRKAKIsHlcuOEUWlm20YcwRqA9UyF7YSsaqD9uV_KbAJKmEyPPeqjC3sM7Df0hsOZP4UlZ33K3bW1aU8e6w_8aUXQSxJZD8m2qvLzcv_fLT9uQVfxyYMbRO" data-x="ex-3.webp" alt="Mur de salon avec un enduit décoratif nacré"></div></div>
+<section class="avap"><div class="fixe"><div class="scene">
+ <div class="ap"><img data-g="ALf8eb6_8RIRbZl7rrY-7rkZiPs2SasY1uAryGilVufj8W2GkXyGMGD5Za-eTzw11r2x49f-Gze0eb0hsNMyzW_q1Jx8o0xlbng8GefTKlfS6DHyTBcsYT8Nnuu-NI_maEFFGC8CQFw-0FBd9mFd" alt="La salle de bain terminée, meuble en bois et miroir"><div class="o"></div><h2>Après</h2></div>
+ <div class="couche p"><div class="pd"><img data-g="ALf8eb6CN7Jt5xDIaIGDBLeyrBDSS3RBQgosBz6r_V_Ku45wi1tpZDmpF8gvJF9ruwJW7SmRwZQU_-8lvrrPkUruu8opXHpfSyPfyyNZ8FR0Ovw_MC4hBhRFukM7R3oOMcSf_8vCZxbYorkkJxI" alt="La même salle de bain pendant les travaux"></div><div class="o"></div><h2>Pendant</h2></div>
+ <div class="roul"></div></div></div></section>
+<section class="note"><img data-px loading="lazy" data-g="ALf8eb7cQrvMTKsl6lqgj4bk0gIUF5DU-uVt91yD1kBEaHzFjrBqC73uA92wDCIZXu9_8uJ00qIt2nFmqDNfghU_EqaJOzox28bgcR41jV05W_GnLIUw3sUWfZTHQwurAO4ZhJRbIB7LFuqMYZOB" data-x="ex-l.webp" alt="Pièce aux murs et plafond blancs, pan de mur bleu à motifs"><div><strong>5,0</strong><span>7 avis sur Google</span></div></section>
+<section class="dit" aria-label="Avis"><blockquote><p class="enc">« Le travail est impeccable, réalisé avec soin, et les délais ont été parfaitement respectés. »</p><footer>KM, avis Google</footer></blockquote>
+<div class="pt"><blockquote><p>« Très professionnel. Travail propre. »</p><footer>Laura D., avis Google</footer></blockquote><blockquote><p>« Toujours de bonne humeur, agréable et de bonnes idées. »</p><footer>Melanie L., avis Google</footer></blockquote></div></section>
+<section class="fin" id="contact"><h2>Un mur<br>à refaire ?</h2><div><a class="num" href="tel:+33640185533">06 40 18 55 33</a><div class="act"><a class="btn" href="tel:+33640185533">Appeler</a><a class="btn v" href="sms:+33640185533?&amp;body=Bonjour%2C%20je%20voudrais%20un%20devis%20pour%20">Écrire un SMS</a></div></div>
+<div class="inf"><p>Lundi au vendredi<br>8h30 à 12h, 13h30 à 18h</p><p>Aperçu préparé par CIVILAB,<br>pas encore le site officiel. <a href="sms:+33745418499?&amp;body=Bonjour%2C%20j%27ai%20vu%20l%27aper%C3%A7u%20pour%20ELMA.S.">Me répondre</a></p></div></section>
 </main>
-<footer class="pied"><div class="w">ELMA.S, plâtrier peintre à Audincourt</div></footer>
-<div class="barre"><a class="btn" href="tel:+33640185533">Appeler le 06 40 18 55 33</a></div>
+<a class="fl" href="tel:+33640185533" aria-label="Appeler le 06 40 18 55 33"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .58 3.600 1 1 0 0 1-.25 1z"/></svg></a>
 <script>
-{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// Photos de la fiche Google d'ELMA.S, lues chez Google. Si l'une manque : photo d'exemple, signalée.
-$$("img[data-g]").forEach(i=>{const w=Math.min(1600,Math.ceil((i.parentElement.clientWidth||600)*Math.min(devicePixelRatio||1,2)*1.3));
- i.onerror=()=>{i.onerror=null;if(i.dataset.t){const p=i.parentElement;p.style.width="auto";p.textContent=i.dataset.t;return}const b=i.closest(".sdb");if(b){b.hidden=true;return}i.src=i.dataset.x;i.alt="Photo d'exemple";i.parentElement.classList.add("ex")};
+{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calme=matchMedia("(prefers-reduced-motion:reduce)").matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+// Photos de la fiche Google d'ELMA.S, lues chez Google. Si l'une manque : photo d'exemple signalée, ou bloc retiré.
+$$("img[data-g]").forEach(i=>{const w=i.closest(".logo")?260:Math.min(1600,Math.ceil(Math.max(i.parentElement.clientWidth,innerHeight*.75)*Math.min(devicePixelRatio||1,2)));
+ i.onerror=()=>{i.onerror=null;const p=i.parentElement;if(i.dataset.t){p.style.width="auto";p.style.margin=0;p.textContent=i.dataset.t;return}const b=i.closest(".avap");if(b){b.hidden=true;return}i.src=i.dataset.x;i.alt="Photo d'exemple";p.classList.add("ex")};
  i.referrerPolicy="no-referrer";i.src="https://lh3.googleusercontent.com/gps-cs-s/"+i.dataset.g+"=w"+w});
-// Prestations : celles de sa carte de visite.
-const S=["Plâtrerie","Peinture","Isolation intérieure et extérieure","Décoration","Revêtement de sol","Aménagement d'intérieur"];
-$(".trav ul").innerHTML=S.map((s,i)=>`<li><a href="#devis" data-i="${i}">${s}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`).join("");
-$("select").innerHTML=S.map(s=>`<option>${s}</option>`).join("");
-$$(".trav li a").forEach(a=>a.onclick=()=>{$("select").selectedIndex=+a.dataset.i});
-new IntersectionObserver(([x])=>$(".barre").classList.toggle("off",x.isIntersecting)).observe($(".cta"));
-$("form").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href="sms:+33640185533?&body="+encodeURIComponent(`Bonjour, je suis ${d.get("n")}. Je voudrais un devis (${d.get("s").toLowerCase()}) : ${d.get("t")}`);$("form p").textContent="Si rien ne s'ouvre, appelez le 06 40 18 55 33."}}
+// Rouleau : manchon à poils, monture en fil, manche.
+$$(".roul").forEach(r=>r.innerHTML=`<svg viewBox="0 0 200 330"><path d="M196 27h10q9 0 9 9v66q0 9-9 9H109q-9 0-9 9v44" fill="none" stroke="#8d989f" stroke-width="7"/><rect x="88" y="160" width="24" height="170" rx="12" fill="#0c263d"/><rect width="200" height="54" rx="9" fill="#fffdf9"/><rect y="34" width="200" height="20" rx="9" fill="#d9d2c6"/><rect y="8" width="200" height="30" fill="#fffdf9"/></svg>`);
+// Peint en bandes verticales, aller puis retour. p va de 0 à 1.
+function peindre(c,r,p,n){const W=c.offsetWidth,H=c.offsetHeight,s=W/n,h=s*.27,pts=[];
+ for(let k=0;k<n;k++){const t=cl(p*n-k),a=k*s-(k?1:0),b=(k+1)*s,y0=k%2?0:t*H,y1=k%2?(1-t)*H:H;pts.push([a,0],[a,y0],[b,y0],[b,y1],[a,y1],[a,0],[b,0])}
+ c.style.clipPath=p>=1?"inset(100% 0 0 0)":"polygon("+pts.map(q=>q[0].toFixed(1)+"px "+q[1].toFixed(1)+"px").join(",")+")";
+ const k=Math.min(n-1,Math.floor(p*n)),t=cl(p*n-k),y=k%2?(1-t)*H:t*H;r.style.width=s+"px";
+ // glisse vers la bande suivante en fin de course
+ const g=k<n-1?cl((t-.9)/.1):0;r.style.transform=`translate(${(k+g)*s}px,${y-h/2}px)`;r.style.visibility=p<=0||p>=1?"hidden":"visible"}
+const H=$(".hero"),hc=$(".couche",H),hr=$(".roul",H);let hp=0;
+const partir=()=>{if(H.dataset.go)return;H.dataset.go=1;if(calme){hp=1;peindre(hc,hr,1,3);H.classList.add("pret");return}
+ let t0;const pas=t=>{t0??=t;const u=cl((t-t0)/2600);hp=u<.5?2*u*u:1-2*(1-u)*(1-u);peindre(hc,hr,hp,3);if(u>.72)H.classList.add("pret");u<1&&requestAnimationFrame(pas)};requestAnimationFrame(pas)};
+peindre(hc,hr,0,3);const hi=$(".cadre img");hi.complete&&hi.naturalWidth?partir():hi.addEventListener("load",partir);setTimeout(partir,3500);
+// Le reste suit le doigt.
+const enc=$(".enc");enc.innerHTML=enc.textContent.replace(/« /,"«\u00a0").replace(/ »/,"\u00a0»").split(" ").map(m=>`<i>${m}</i>`).join(" ");
+const I=$$("i",enc),M=$$(".mot"),A=$(".avap"),ac=$(".couche",A),ar=$(".roul",A),PX=$$("[data-px]"),F=$(".fl"),fin=$(".fin");let ap=0,cible=0,anim=0;
+const suit=()=>{ap+=(cible-ap)*.16;if(Math.abs(cible-ap)<.0008||calme)ap=cible;peindre(ac,ar,ap,2);anim=ap===cible?0:requestAnimationFrame(suit)};
+function defile(){const v=innerHeight;
+ M.forEach(m=>{const b=m.getBoundingClientRect();m.style.setProperty("--p",cl((v*.92-b.top)/(v*.34)).toFixed(3))});
+ const e=enc.getBoundingClientRect(),q=cl((v*.85-e.top)/(e.height+v*.2))*I.length;I.forEach((x,k)=>x.classList.toggle("v",k<q));
+ if(!A.hidden){const b=A.getBoundingClientRect();cible=cl((-b.top-v*.12)/(b.height-v*1.35));if(!anim)anim=requestAnimationFrame(suit)}
+ if(!calme)PX.forEach(i=>{const b=i.parentElement.getBoundingClientRect();if(b.bottom>-50&&b.top<v+50)i.style.transform=`translateY(${-cl((v-b.top)/(v+b.height))*(i.offsetHeight-b.height)}px)`});
+ F.classList.toggle("on",scrollY>v*.7&&fin.getBoundingClientRect().top>v*.6)}
+let att=0;addEventListener("scroll",()=>{att||=requestAnimationFrame(()=>{att=0;defile()})},{passive:true});addEventListener("resize",()=>{peindre(hc,hr,hp,3);defile()});defile();}
 </script></body></html>
