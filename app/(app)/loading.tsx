@@ -1,0 +1,1 @@
+export default function Attente() { return <div aria-busy="true" aria-label="Chargement"><div className="os h-8 w-56" /><div className="os mt-3 h-4 w-80 max-w-full" /><div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <div key={i} className="os h-24" />)}</div><div className="os mt-4 h-72" /></div>; }

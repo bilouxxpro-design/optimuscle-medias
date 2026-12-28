@@ -1,0 +1,2 @@
+"use client";
+export default function Erreur() { return <main className="grid min-h-dvh place-items-center p-6 text-center"><div><h1 className="text-xl font-semibold">La base ne répond pas encore</h1><p className="mt-1 text-doux">Tes données sont intactes. Réessaie dans quelques secondes.</p><button type="button" className="bt bt-plein mt-5" onClick={() => location.reload()}>Réessayer</button></div></main>; }

@@ -1,0 +1,2 @@
+import { autorise, erreur } from "@/lib/garde"; import { verifier, type Cible } from "@/lib/reseau";
+export async function POST(q: Request) { const { m, non } = await autorise(q); if (!m) return non; const x = await q.json().catch(() => null); if (!Array.isArray(x?.liste)) return erreur("Demande incorrecte."); return Response.json(await Promise.all((x.liste as (Cible & { cle: string })[]).slice(0, 8).map(async c => ({ cle: c.cle, ...(await verifier(c, !!x.force).catch(() => ({ etat: "inconnu" as const, site: "" }))) })))); }

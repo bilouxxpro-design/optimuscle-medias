@@ -1,0 +1,3 @@
+import { service } from "@/lib/supabase";
+/** Lien court d'un aperçu, celui que reçoit le commerçant */
+export async function GET(_: Request, { params }: { params: Promise<{ code: string }> }) { const { code } = await params; if (/^[a-z0-9]{5,12}$/.test(code)) { const { data } = await service().from("liens").select("cible").eq("code", code).maybeSingle(); if (data?.cible?.startsWith("/m/voir/#")) return new Response(null, { status: 302, headers: { location: data.cible, "cache-control": "no-store" } }); } return new Response("Cet aperçu n'existe plus.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } }); }

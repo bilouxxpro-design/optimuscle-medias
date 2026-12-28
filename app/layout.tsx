@@ -1,0 +1,4 @@
+import "./globals.css"; import type { Metadata, Viewport } from "next"; import { GeistSans } from "geist/font/sans"; import { GeistMono } from "geist/font/mono"; import { Toaster } from "sonner";
+export const metadata: Metadata = { title: { default: "Prospection", template: "%s · Prospection" }, description: "Outil privé de prospection CIVILAB.", robots: { index: false, follow: false } };
+export const viewport: Viewport = { themeColor: "#09090b", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export default function Racine({ children }: { children: React.ReactNode }) { return <html lang="fr" className={`${GeistSans.variable} ${GeistMono.variable}`}><body>{children}<Toaster theme="dark" position="bottom-right" mobileOffset={{ bottom: 84 }} toastOptions={{ style: { background: "#18181c", border: "1px solid #ffffff24", color: "#f0f0f2" } }} /></body></html>; }

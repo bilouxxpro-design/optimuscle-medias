@@ -1,0 +1,9 @@
+import type { Metadata } from "next"; import { exige, mesReglages } from "@/lib/supabase"; import { branche } from "@/lib/coffre"; import { toutLire } from "@/lib/deja"; import { debutJour, finJour } from "@/lib/dates"; import { Journee, type PJ, type RJ } from "@/components/journee";
+export const metadata: Metadata = { title: "Ma journée" };
+const C = "id,nom,categorie,ville,tel,email,site,site_etat,score_site,rapport,reseaux,salaries,cree_entreprise,horaires,textes,statut,nb_contacts,dernier_contact,potentiel,montant,maj_le";
+export default async function Page() {
+  const { b, id } = await exige(), g = await mesReglages(), sem = new Date(Date.now() + 7 * 864e5).toISOString();
+  const [r, a, at, ch, n, br] = await Promise.all([b.from("rappels").select(`id,titre,echeance,relance,prospects(${C})`).is("fait_le", null).lte("echeance", sem).order("echeance").limit(200), b.from("prospects").select(C).in("statut", ["nouveau", "a_contacter"]).or("tel.neq.,email.neq.").not("site_etat", "in", "(pro)").order("potentiel", { ascending: false }).limit(60), b.from("prospects").select(C).in("statut", ["contacte", "en_attente"]).order("dernier_contact").limit(100), b.from("prospects").select(C).in("statut", ["interesse", "devis"]).order("maj_le").limit(50), toutLire<{ prospect_id: string }>((d, z) => b.from("activites").select("prospect_id").eq("type", "message").gte("cree_le", debutJour()).order("id").range(d, z)), branche(id)]);
+  for (const x of [r, a, at, ch]) if (x.error) throw x.error;
+  const R = (r.data ?? []) as unknown as RJ[], fin = finJour(); return <Journee R={R.filter(x => x.echeance <= fin)} plus={R.filter(x => x.echeance > fin)} A={(a.data ?? []) as unknown as PJ[]} attente={(at.data ?? []) as unknown as PJ[]} chauds={(ch.data ?? []) as unknown as PJ[]} faits={new Set(n.map(x => x.prospect_id)).size} g={g} br={br} />;
+}

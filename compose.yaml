@@ -1,0 +1,111 @@
+# Prospection : application, base Supabase et navigateur d'analyse. Les secrets sont dans les variables, jamais ici.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 400m
+    environment:
+      - POSTGRES_PASSWORD=${MDP_BASE}
+    volumes:
+      - base:/var/lib/postgresql/data
+  auth:
+    image: supabase/gotrue:v2.189.0
+    restart: unless-stopped
+    mem_limit: 200m
+    depends_on: [db]
+    environment:
+      - GOTRUE_API_HOST=0.0.0.0
+      - GOTRUE_API_PORT=9999
+      - API_EXTERNAL_URL=https://nacre.optimuscle.tech
+      - GOTRUE_SITE_URL=https://nacre.optimuscle.tech
+      - GOTRUE_DB_DRIVER=postgres
+      - GOTRUE_DB_DATABASE_URL=postgres://supabase_auth_admin:${MDP_INTERNE}@db:5432/postgres
+      - GOTRUE_JWT_SECRET=${JWT}
+      - GOTRUE_JWT_EXP=3600
+      - GOTRUE_JWT_AUD=authenticated
+      - GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated
+      - GOTRUE_JWT_ADMIN_ROLES=service_role
+      - GOTRUE_DISABLE_SIGNUP=true
+      - GOTRUE_EXTERNAL_EMAIL_ENABLED=true
+      - GOTRUE_MAILER_AUTOCONFIRM=true
+  rest:
+    image: postgrest/postgrest:v14.2
+    restart: unless-stopped
+    mem_limit: 200m
+    depends_on: [db]
+    environment:
+      - PGRST_DB_URI=postgres://authenticator:${MDP_INTERNE}@db:5432/postgres
+      - PGRST_DB_SCHEMAS=public
+      - PGRST_DB_ANON_ROLE=anon
+      - PGRST_JWT_SECRET=${JWT}
+  navigateur:
+    image: chromedp/headless-shell:stable
+    restart: unless-stopped
+    mem_limit: 800m
+    cpus: 1
+    shm_size: 256m
+    command: ["--no-sandbox", "--proxy-server=http://web:3128", "--proxy-bypass-list=<-loopback>"]
+  web:
+    image: node:22-alpine
+    restart: unless-stopped
+    mem_limit: 900m
+    cpus: 1.5
+    depends_on: [db]
+    environment:
+      - VERSION=${VERSION}
+      - CONTROLE=${CONTROLE}
+      - ORIGINE=https://nacre.optimuscle.tech
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - DONNEES=/donnees
+      - UV_THREADPOOL_SIZE=16
+      - RELAIS_PORT=3128
+      - NAVIGATEUR=http://navigateur:9222
+      - SUPABASE_URL=http://interne
+      - SUPABASE_AUTH_URL=http://auth:9999
+      - SUPABASE_REST_URL=http://rest:3000
+      - SUPABASE_ANON_KEY=${CLE_ANON}
+      - SUPABASE_SERVICE_KEY=${CLE_SERVICE}
+      - CLE_INSTALL=${CLE_INSTALL}
+      - CLE_CHIFFRE=${CLE_CHIFFRE}
+      - BASE_ADMIN_URL=postgres://postgres:${MDP_BASE}@db:5432/postgres
+      - BASE_MDP_INTERNE=${MDP_INTERNE}
+    volumes:
+      - donnees:/donnees
+    command:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p "/app/$$VERSION" && cd "/app/$$VERSION"
+        until wget -q -O /tmp/p.tgz "https://raw.githubusercontent.com/bilouxxpro-design/optimuscle-medias/$$VERSION/prod.tgz"; do echo 'attente GitHub'; sleep 10; done
+        tar xzf /tmp/p.tgz && node scripts/preparer-base.mjs || exit 1
+        unset BASE_ADMIN_URL BASE_MDP_INTERNE
+        chown -R node:node /donnees && chmod 700 /donnees
+        exec su node -s /bin/sh -c 'cd "/app/$$VERSION" && exec node --max-old-space-size=640 server.js'
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.nacreprospection.rule=Host(`nacre.optimuscle.tech`) && PathPrefix(`/prospection`)
+      - traefik.http.routers.nacreprospection.priority=1000
+      - traefik.http.routers.nacreprospection.entrypoints=websecure
+      - traefik.http.routers.nacreprospection.tls.certresolver=letsencrypt
+      - traefik.http.routers.nacreprospection.service=nacreprospection
+      - traefik.http.services.nacreprospection.loadbalancer.server.port=3000
+  sauvegarde:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 150m
+    depends_on: [db]
+    environment:
+      - PGPASSWORD=${MDP_BASE}
+    volumes:
+      - sauvegardes:/s
+    # Une copie par nuit, rangée au numéro du jour : un mois d'historique
+    command:
+      - /bin/sh
+      - -c
+      - |
+        while true; do sleep 21600; pg_dump -h db -U postgres -Fc -f "/s/jour-$$(date +%d).dump" postgres && echo "copie du $$(date +%d)"; done
+volumes:
+  base:
+  donnees:
+  sauvegardes:

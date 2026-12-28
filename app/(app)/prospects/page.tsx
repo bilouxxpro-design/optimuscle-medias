@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { exige } from "@/lib/supabase"; import { toutLire } from "@/lib/deja"; import { Liste, type Ligne } from "@/components/liste";
+export const metadata: Metadata = { title: "Prospects" };
+export default async function Page({ searchParams }: { searchParams: Promise<{ vue?: string }> }) { const { b } = await exige(), { vue } = await searchParams, L = await toutLire<Ligne>((d, a) => b.from("prospects").select("id,nom,categorie,ville,tel,email,statut,site_etat,score_site,potentiel,montant,contacte_le,dernier_contact,repondu_le,cree_le,maj_le").order("cree_le", { ascending: false }).order("id").range(d, a)); return <Liste key={vue ?? ""} L={L} depart={vue ?? "tous"} />; }
