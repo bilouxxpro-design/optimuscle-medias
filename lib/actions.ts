@@ -1,27 +1,15 @@
 "use server";
-import crypto from "node:crypto"; import fs from "node:fs"; import path from "node:path"; import { headers } from "next/headers"; import { revalidatePath } from "next/cache"; import { redirect } from "next/navigation";
-import { base, exige, mesReglages, service } from "./supabase"; import { propre, statutOk, uuid } from "./garde"; import { potentiel } from "./potentiel"; import { rediger, decouper, TEXTES } from "./messages"; import { essayerIA, genererIA, ErreurIA } from "./ia"; import { CLE_MAIL, compter, garderCles, lireCles, MAX_MAIL } from "./coffre"; import { envoyer, ErreurEnvoi, essayerGmail } from "./envoi"; import { maquette } from "./maquette"; import { captures } from "./analyse"; import { courriel } from "./texte";
+import crypto from "node:crypto"; import fs from "node:fs"; import path from "node:path"; import { cookies } from "next/headers"; import { revalidatePath } from "next/cache"; import { redirect } from "next/navigation";
+import { APPAREIL, base, COOKIE, exige, mesReglages, service } from "./supabase"; import { lien } from "./acces"; import { propre, statutOk, uuid } from "./garde"; import { potentiel } from "./potentiel"; import { rediger, decouper, TEXTES } from "./messages"; import { essayerIA, genererIA, ErreurIA } from "./ia"; import { CLE_MAIL, compter, garderCles, lireCles, MAX_MAIL } from "./coffre"; import { envoyer, ErreurEnvoi, essayerGmail } from "./envoi"; import { maquette } from "./maquette"; import { captures } from "./analyse"; import { courriel } from "./texte";
 import type { Commerce, Prospect, Reglages, Statut, Trouve, TypeTexte } from "./types";
 export type Retour<T = object> = ({ ok: true } & T) | { ok: false; erreur: string };
 const non = (erreur: string) => ({ ok: false as const, erreur }), maj = () => revalidatePath("/", "layout");
 const dit = (e: unknown) => { const x = e as { code?: string; message?: string }; if (x.code === "23505") return non("Un autre prospect a déjà ces informations (même numéro, e-mail, SIRET ou même nom dans la ville)."); console.error("action", x.code ?? "", x.message ?? e); return non("Ça n'a pas été enregistré. Réessaie."); };
 
 /* ---------- accès ---------- */
-const E = globalThis as unknown as { essais?: Map<string, number[]> }, essais: Map<string, number[]> = (E.essais ??= new Map());
-const ip = async () => (await headers()).get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "local", bloque = (k: string) => { const l = (essais.get(k) ?? []).filter(t => Date.now() - t < 9e5); essais.set(k, l); return l.length >= 8; }, rate = (k: string) => { essais.set(k, [...(essais.get(k) ?? []), Date.now()]); if (essais.size > 5000) essais.clear(); };
-export async function entrer(_: unknown, f: FormData): Promise<Retour> {
-  const k = await ip(); if (bloque(k)) return non("Trop d'essais. Attends 15 minutes."); const b = await base(), { error } = await b.auth.signInWithPassword({ email: String(f.get("email") ?? "").trim(), password: String(f.get("mdp") ?? "") });
-  if (error) { if (error.status && error.status < 500) { rate(k); return non("E-mail ou mot de passe incorrect."); } return non("La connexion ne répond pas. Réessaie dans une minute."); } essais.delete(k); redirect("/");
-}
-/** Le lien d'installation crée l'unique compte, ou change son mot de passe s'il est oublié. */
-export async function installer(_: unknown, f: FormData): Promise<Retour> {
-  const k = await ip(); if (bloque(k)) return non("Trop d'essais. Attends 15 minutes."); const h = (x: string) => crypto.createHash("sha256").update(x).digest(), cle = process.env.CLE_INSTALL ?? "", email = courriel(f.get("email")), mdp = String(f.get("mdp") ?? "");
-  if (cle.length < 5 || !crypto.timingSafeEqual(h(String(f.get("cle") ?? "")), h(cle))) { rate(k); return non("Ce lien d'installation n'est pas le bon."); } if (!email) return non("Écris une adresse e-mail complète."); if (mdp.length < 10) return non("Choisis un mot de passe d'au moins 10 caractères."); if (mdp !== String(f.get("mdp2") ?? "")) return non("Les deux mots de passe sont différents.");
-  const A = service().auth.admin, { data, error } = await A.listUsers({ perPage: 2 }); if (error) return non("La base ne répond pas. Réessaie dans une minute."); const u = data.users[0];
-  if (u && u.email !== email) { rate(k); return non("Un compte existe déjà avec une autre adresse e-mail."); } const r = u ? await A.updateUserById(u.id, { password: mdp }) : await A.createUser({ email, password: mdp, email_confirm: true }); if (r.error) return non("Le compte n'a pas été créé. Essaie un autre mot de passe.");
-  const s = await (await base()).auth.signInWithPassword({ email, password: mdp }); if (s.error) return non("Compte prêt. Connecte-toi maintenant."); redirect("/");
-}
-export async function sortir() { await (await base()).auth.signOut({ scope: "local" }); redirect("/connexion"); }
+/** Oublie cet appareil : il faudra rouvrir le lien personnel. */
+export async function sortir() { (await cookies()).set(APPAREIL, "", { ...COOKIE, maxAge: 0 }); await (await base()).auth.signOut({ scope: "local" }); redirect("/connexion"); }
+export async function monLien() { await exige(); return lien(); }
 
 /* ---------- prospects ---------- */
 export async function ajouter(L: Partial<Trouve>[]): Promise<Retour<{ ids: string[]; doublons: number }>> { const { b } = await exige(), l = L.slice(0, 1000).map(propre).filter(x => x.nom); if (!l.length) return non("Il manque le nom."); const { data, error } = await b.rpc("ajouter_prospects", { lignes: l }); if (error) return dit(error); maj(); return { ok: true, ...(data as { ids: string[]; doublons: number }) }; }
