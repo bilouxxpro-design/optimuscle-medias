@@ -66,6 +66,7 @@ services:
       - SUPABASE_REST_URL=http://rest:3000
       - SUPABASE_ANON_KEY=${CLE_ANON}
       - SUPABASE_SERVICE_KEY=${CLE_SERVICE}
+      - JWT_SECRET=${JWT}
       - CLE_INSTALL=${CLE_INSTALL}
       - CLE_CHIFFRE=${CLE_CHIFFRE}
       - BASE_ADMIN_URL=postgres://postgres:${MDP_BASE}@db:5432/postgres

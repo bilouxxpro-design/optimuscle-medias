@@ -4,7 +4,7 @@ export const erreur = (e: string, status = 400) => NextResponse.json({ erreur: e
 /** Personne connectée, et requête venue de l'outil lui-même */
 export async function autorise(q: Request) {
   const o = q.headers.get("origin"), h = q.headers.get("x-forwarded-host") ?? q.headers.get("host"); if (q.method !== "GET" && (!o || !URL.canParse(o) || new URL(o).host !== h)) return { m: null, non: erreur("Demande refusée.", 403) };
-  const m = await moi(); return m ? { m, non: null } : { m: null, non: erreur("Ta session est finie. Reconnecte-toi.", 401) };
+  const m = await moi(); return m ? { m, non: null } : { m: null, non: erreur("Recharge la page, puis réessaie.", 401) };
 }
 export const uuid = (x: unknown): x is string => typeof x === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(x);
 const s = (x: unknown, n: number) => String(x ?? "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, n), nb = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : null), bo = (x: unknown) => (typeof x === "boolean" ? x : null);
